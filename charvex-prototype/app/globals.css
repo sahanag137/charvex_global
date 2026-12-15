@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CHARVEX GLOBAL LLP — REDESIGN PROTOTYPE DESIGN SYSTEM
+   Art Direction:
+   - MSH Technologies: Light stone/white alternation, cobalt accents, monospace indices, dark editorial footer
+   - IntouchCX: Full-bleed edge-to-edge layout rhythm & bold typographic hierarchy
+   - Nexvia Technologies: Animated geometric hero prism, dark orbital capabilities stage & specimen showcase motion
+   ============================================================ */
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Core Palette (MSH-inspired light foundation + official Charvex cobalt blue) */
+  --bg-stone: #F6F5F1;
+  --bg-white: #FFFFFF;
+  --bg-subtle: #EEEDE8;
+  --bg-obsidian: #0D1017;
+  --bg-footer: #111216;
+
+  --ink-primary: #111318;
+  --ink-secondary: #525866;
+  --ink-muted: #717786;
+
+  --accent-blue: #2563EB;
+  --accent-blue-hover: #1D4ED8;
+  --accent-cyan: #0EA5E9;
+  --accent-cyan-soft: #E0F2FE;
+
+  --border-hairline: #E4E4DF;
+  --border-dark: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-stone);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono-tech { font-family: var(--font-mono); }
+
+  /* Full-width MSH + IntouchCX gutter container */
+  .frame-full {
+    width: 100%;
+    padding-left: clamp(1.25rem, 4.5vw, 5rem);
+    padding-right: clamp(1.25rem, 4.5vw, 5rem);
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1760px;
+  }
+
+  .eyebrow-mono {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.8vw, 5.4rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .display-section {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.8vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  /* Subtle hairline blueprint pattern */
+  .grid-blueprint {
+    background-image:
+      linear-gradient(to right, rgba(17, 19, 24, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 19, 24, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .grid-blueprint-dark {
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* MSH Pill CTAs */
+  .cta-pill-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.7rem;
+    border-radius: 9999px;
+    background: #111318;
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: 1px solid #111318;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta-pill-dark:hover {
+    background: #2563EB;
+    border-color: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.24);
+  }
+
+  .cta-pill-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.7rem;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    color: #111318;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: 1px solid #D8D8D2;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta-pill-light:hover {
+    border-color: #111318;
+    background: #111318;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .cta-pill-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 9999px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: 1px solid #2563EB;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta-pill-blue:hover {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
