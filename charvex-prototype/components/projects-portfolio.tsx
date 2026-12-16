@@ -1,14 +1,16 @@
 "use client"
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { ArrowUpRight, ExternalLink, Layers, X } from "lucide-react"
+import { useRef, useState } from "react"
+import Link from "next/link"
+import { AnimatePresence, motion } from "framer-motion"
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Layers, X } from "lucide-react"
 import {
   charvexPlatforms,
   clientProjects,
   type ClientProject,
+  type PlatformItem,
 } from "@/lib/charvex-source"
-import { Reveal } from "./motion-primitives"
+import { PortraitProjectCard } from "./portrait-project-card"
 import { ProjectPreviewFrame } from "./project-preview-frame"
 
 const categories = [
@@ -20,201 +22,200 @@ const categories = [
   "Manufacturing",
 ] as const
 
+function PlatformCard({ platform }: { platform: PlatformItem }) {
+  const content = (
+    <>
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="font-mono-tech text-xs text-sky-400">{platform.index}</span>
+          <ArrowUpRight size={16} className="text-white/55 transition-colors group-hover:text-sky-300" />
+        </div>
+
+        {platform.screenshot && (
+          <div className="aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-black/40">
+            <img
+              src={platform.screenshot}
+              alt={`${platform.name} platform screenshot`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.035]"
+            />
+          </div>
+        )}
+
+        <div>
+          <h3 className="font-display text-2xl font-bold text-white">{platform.name}</h3>
+          <div className="mb-2.5 mt-1 font-mono-tech text-[10px] uppercase tracking-wider text-sky-300">
+            {platform.tag}
+          </div>
+          <p className="text-sm leading-relaxed text-white/70">{platform.description}</p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4 font-mono-tech text-[10px] text-sky-300">
+        <span className="truncate">{platform.external ? platform.url : "Explore within Charvex website"}</span>
+        <ExternalLink size={13} className="shrink-0" />
+      </div>
+    </>
+  )
+
+  const className =
+    "group flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/15 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-sky-400/60 hover:bg-white/[0.065]"
+
+  if (platform.external) {
+    return (
+      <a href={platform.url} target="_blank" rel="noopener noreferrer" className={className}>
+        {content}
+      </a>
+    )
+  }
+
+  return (
+    <Link href={platform.url} className={className}>
+      {content}
+    </Link>
+  )
+}
+
 export function ProjectsPortfolio() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All")
-  const [hoveredIdx, setHoveredIdx] = useState(0)
+  const [focusedIndex, setFocusedIndex] = useState(0)
   const [inspectProject, setInspectProject] = useState<ClientProject | null>(null)
+  const railRef = useRef<HTMLDivElement>(null)
 
   const filtered =
     selectedCategory === "All"
       ? clientProjects
-      : clientProjects.filter((p) => p.category === selectedCategory)
+      : clientProjects.filter((project) => project.category === selectedCategory)
+
+  const moveRail = (direction: "previous" | "next") => {
+    if (!railRef.current) return
+    const card = railRef.current.querySelector<HTMLElement>("[data-project-card]")
+    const distance = card ? card.offsetWidth + 24 : 320
+    railRef.current.scrollBy({
+      left: direction === "next" ? distance : -distance,
+      behavior: "smooth",
+    })
+  }
 
   return (
     <>
-      <section className="w-full bg-white py-16 sm:py-24 border-b border-[#E4E4DF]">
+      <section className="w-full overflow-visible border-b border-[#E4E4DF] bg-white py-16 sm:py-20 lg:py-24">
         <div className="frame-full">
-          {/* Header + Filter Bar + Nexvia Counter */}
-          <div className="flex flex-wrap items-end justify-between gap-6 pb-8 mb-12 border-b border-[#E4E4DF]">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#E4E4DF] pb-7">
             <div className="space-y-4">
-              <div className="eyebrow-mono">Our Clients</div>
-              <div className="flex flex-wrap gap-2">
-                {categories.map((cat) => {
-                  const active = selectedCategory === cat
+              <div className="eyebrow-mono">Client work / 01—09</div>
+              <div className="flex max-w-4xl flex-wrap gap-2">
+                {categories.map((category) => {
+                  const active = selectedCategory === category
                   return (
                     <button
-                      key={cat}
+                      key={category}
                       type="button"
                       onClick={() => {
-                        setSelectedCategory(cat)
-                        setHoveredIdx(0)
+                        setSelectedCategory(category)
+                        setFocusedIndex(0)
+                        if (railRef.current) railRef.current.scrollTo({ left: 0, behavior: "smooth" })
                       }}
-                      className="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-semibold transition-all"
+                      aria-pressed={active}
+                      className="rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors"
                       style={{
                         background: active ? "#111318" : "#F6F5F1",
                         color: active ? "#FFFFFF" : "#111318",
-                        border: active ? "1px solid #111318" : "1px solid #E4E4DF",
+                        borderColor: active ? "#111318" : "#E4E4DF",
                       }}
                     >
-                      {cat}
+                      {category}
                     </button>
                   )
                 })}
               </div>
             </div>
 
-            <div className="font-mono-tech text-sm text-[#2563EB]">
-              {String(Math.min(hoveredIdx + 1, filtered.length)).padStart(2, "0")} /{" "}
-              {String(filtered.length).padStart(2, "0")} SHOWCASE
+            <div className="flex items-center gap-3">
+              <span className="whitespace-nowrap font-mono-tech text-xs text-[#2563EB]">
+                {String(Math.min(focusedIndex + 1, filtered.length)).padStart(2, "0")} / {String(filtered.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => moveRail("previous")}
+                aria-label="Scroll projects left"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE0E8] text-[#111318] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+              >
+                <ArrowLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => moveRail("next")}
+                aria-label="Scroll projects right"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE0E8] text-[#111318] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+              >
+                <ArrowRight size={16} />
+              </button>
             </div>
           </div>
 
-          {/* Alternating Large Editorial Showcases (Nexvia showcase transitions + MSH browser framing) */}
-          <div className="space-y-10">
-            {filtered.map((project, idx) => {
-              const reversed = idx % 2 === 1
-              return (
-                <Reveal key={project.slug}>
-                  <article
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                    onClick={() => setInspectProject(project)}
-                    className="group cursor-pointer rounded-3xl bg-[#F6F5F1] border border-[#E4E4DF] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-300 hover:border-[#2563EB]/65 hover:shadow-[0_24px_54px_rgba(17,19,24,0.08)]"
-                  >
-                    <div className={`lg:col-span-7 ${reversed ? "lg:order-2" : "lg:order-1"}`}>
-                      <ProjectPreviewFrame project={project} />
-                    </div>
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <p className="text-sm text-[#717786]">Selected client deployments</p>
+            <p className="hidden font-mono-tech text-[10px] uppercase tracking-wider text-[#9AA0AA] sm:block">
+              Swipe or scroll to explore
+            </p>
+          </div>
 
-                    <div className={`lg:col-span-5 space-y-5 ${reversed ? "lg:order-1" : "lg:order-2"}`}>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-white border border-[#E4E4DF] text-[#2563EB]">
-                          {project.index} · {project.category}
-                        </span>
-                      </div>
+          <div
+            ref={railRef}
+            className="flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto overflow-y-visible px-3 pb-8 pt-4 scroll-px-3 [scrollbar-color:#C8D0DD_transparent] [scrollbar-width:thin]"
+            aria-label="Client project showcase"
+          >
+            {filtered.map((project, index) => (
+              <div key={project.slug} data-project-card className="shrink-0">
+                <PortraitProjectCard
+                  project={project}
+                  index={index}
+                  onInspect={setInspectProject}
+                  onFocusIndex={setFocusedIndex}
+                />
+              </div>
+            ))}
+          </div>
 
-                      <h2 className="display-section text-[#111318] group-hover:text-[#2563EB] transition-colors">
-                        {project.name}
-                      </h2>
-
-                      <p className="text-base sm:text-lg text-[#525866] leading-relaxed">
-                        {project.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="font-mono-tech text-xs px-3 py-1 rounded-full bg-white border border-[#E4E4DF] text-[#525866]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="pt-4 flex flex-wrap items-center gap-4 border-t border-[#E4E4DF]">
-                        <a
-                          href={project.visitUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="cta-pill-dark"
-                          style={{ padding: "0.75rem 1.45rem", fontSize: "0.86rem" }}
-                        >
-                          <span>Visit Website</span>
-                          <ExternalLink size={14} />
-                        </a>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            setInspectProject(project)
-                          }}
-                          className="font-display text-sm font-semibold text-[#111318] hover:text-[#2563EB] inline-flex items-center gap-1"
-                        >
-                          Quick View <ArrowUpRight size={14} />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              )
-            })}
+          <div className="mt-2 flex items-center gap-3">
+            <div className="h-px flex-1 bg-[#E4E4DF]" />
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#8A909B]">
+              {filtered.length} {filtered.length === 1 ? "project" : "projects"}
+            </span>
+            <div className="h-px flex-1 bg-[#E4E4DF]" />
           </div>
         </div>
       </section>
 
-      {/* Dedicated Charvex Ecosystem Platforms Section */}
-      <section id="platforms" className="w-full bg-[#0D1017] text-white py-20 sm:py-28 grid-blueprint-dark scroll-mt-24">
+      {/* Internal ecosystem platforms */}
+      <section id="platforms" className="w-full scroll-mt-24 bg-[#0D1017] py-20 text-white sm:py-24 lg:py-28 grid-blueprint-dark">
         <div className="frame-full">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div className="space-y-3">
               <div className="font-mono-tech text-xs uppercase tracking-[0.14em] text-sky-400">
-                Existing Platforms
+                Existing platforms
               </div>
-              <h2 className="display-section text-white">
-                Charvex Platforms &amp; Portals
-              </h2>
+              <h2 className="display-section text-white">The Charvex ecosystem.</h2>
+              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-white/65">
+                Internal platforms and portals supporting the Charvex digital ecosystem.
+              </p>
             </div>
             <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-white/65">
               <Layers size={14} className="text-sky-400" />
-              <span>Helpdesk · Internships &amp; Courses · Visionary Journey</span>
+              <span>3 platforms</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {charvexPlatforms.map((platform) => (
-              <a
-                key={platform.slug}
-                href={platform.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-2xl border border-white/15 bg-white/[0.04] p-7 hover:border-sky-400/60 transition-all flex flex-col justify-between gap-6"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-xs text-sky-400">
-                      {platform.index}
-                    </span>
-                    <ExternalLink
-                      size={15}
-                      className="text-white/55 group-hover:text-sky-300 transition-colors"
-                    />
-                  </div>
-
-                  {platform.screenshot && (
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden border border-white/10 bg-black/40">
-                      <img
-                        src={platform.screenshot}
-                        alt={`${platform.name} preview`}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  )}
-
-                  <div>
-                    <h3 className="font-display font-bold text-2xl text-white">
-                      {platform.name}
-                    </h3>
-                    <div className="font-mono-tech text-[11px] uppercase tracking-wider text-sky-300 mt-1 mb-2.5">
-                      {platform.tag}
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      {platform.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono-tech text-sky-300">
-                  <span className="truncate">{platform.url}</span>
-                  <ArrowUpRight size={14} className="shrink-0" />
-                </div>
-              </a>
+              <PlatformCard key={platform.slug} platform={platform} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Project Inspect Modal */}
+      {/* Accessible project preview dialog */}
       <AnimatePresence>
         {inspectProject && (
           <motion.div
@@ -222,21 +223,22 @@ export function ProjectsPortfolio() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setInspectProject(null)}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-preview-title"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl bg-white border border-[#E4E4DF] rounded-2xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5"
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              onClick={(event) => event.stopPropagation()}
+              className="max-h-[90vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-2xl border border-[#E4E4DF] bg-white p-6 shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="eyebrow-mono mb-1">
-                    {inspectProject.index} · {inspectProject.category}
-                  </div>
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#111318]">
+                  <div className="eyebrow-mono mb-1">{inspectProject.index} · {inspectProject.category}</div>
+                  <h3 id="project-preview-title" className="font-display text-2xl font-bold text-[#111318] sm:text-3xl">
                     {inspectProject.name}
                   </h3>
                 </div>
@@ -244,7 +246,7 @@ export function ProjectsPortfolio() {
                   type="button"
                   onClick={() => setInspectProject(null)}
                   aria-label="Close project preview"
-                  className="w-9 h-9 rounded-full border border-[#E4E4DF] flex items-center justify-center text-[#111318]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E4E4DF] text-[#111318] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
                 >
                   <X size={16} />
                 </button>
@@ -252,29 +254,20 @@ export function ProjectsPortfolio() {
 
               <ProjectPreviewFrame project={inspectProject} />
 
-              <p className="text-base text-[#525866] leading-relaxed">
+              <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
                 {inspectProject.description}
               </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E4E4DF]">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4DF] pt-4">
                 <div className="flex flex-wrap gap-2">
-                  {inspectProject.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#F6F5F1] border border-[#E4E4DF] text-[#525866]"
-                    >
-                      {tech}
+                  {inspectProject.technologies.map((technology) => (
+                    <span key={technology} className="rounded-full border border-[#E4E4DF] bg-[#F6F5F1] px-3 py-1 font-mono-tech text-xs text-[#525866]">
+                      {technology}
                     </span>
                   ))}
                 </div>
-
-                <a
-                  href={inspectProject.visitUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-pill-dark"
-                >
-                  <span>Visit Website</span>
+                <a href={inspectProject.visitUrl} target="_blank" rel="noopener noreferrer" className="cta-pill-dark">
+                  Visit Website
                   <ExternalLink size={14} />
                 </a>
               </div>

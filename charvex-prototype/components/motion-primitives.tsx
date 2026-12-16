@@ -41,6 +41,8 @@ interface SectionIntroProps {
   rightSlot?: React.ReactNode
   dark?: boolean
   className?: string
+  /** Replay the reveal each time the block re-enters the viewport. */
+  replay?: boolean
 }
 
 export function SectionIntro({
@@ -50,9 +52,12 @@ export function SectionIntro({
   rightSlot,
   dark = false,
   className,
+  replay = false,
 }: SectionIntroProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-40px" })
+  const inView = useInView(ref, { once: !replay, margin: replay ? "0px" : "-40px" })
+  // Hidden state used when a replaying block leaves the screen.
+  const out = (y: number) => (replay ? { opacity: 0, y } : {})
 
   return (
     <div
@@ -65,9 +70,9 @@ export function SectionIntro({
       <div className="lg:col-span-7 space-y-3">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={inView ? { opacity: 1, y: 0 } : out(8)}
           transition={{ duration: 0.4 }}
-          className="eyebrow-mono"
+          className="cx-reveal eyebrow-mono"
           style={{ color: dark ? "#38BDF8" : "#2563EB" }}
         >
           {eyebrow}
@@ -75,9 +80,9 @@ export function SectionIntro({
 
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={inView ? { opacity: 1, y: 0 } : out(18)}
           transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="display-section"
+          className="cx-reveal display-section"
           style={{ color: dark ? "#FFFFFF" : "#111318" }}
         >
           {title}
@@ -88,9 +93,9 @@ export function SectionIntro({
         {description && (
           <motion.p
             initial={{ opacity: 0, y: 14 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={inView ? { opacity: 1, y: 0 } : out(14)}
             transition={{ duration: 0.5, delay: 0.12 }}
-            className="text-base sm:text-[1.0625rem] leading-relaxed lg:text-right max-w-md"
+            className="cx-reveal text-base sm:text-[1.0625rem] leading-relaxed lg:text-right max-w-md"
             style={{ color: dark ? "rgba(255,255,255,0.68)" : "#525866" }}
           >
             {description}

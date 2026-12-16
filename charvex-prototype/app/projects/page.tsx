@@ -4,23 +4,23 @@ import { ProjectsPortfolio } from "@/components/projects-portfolio"
 import { FinalCtaBand } from "@/components/home-sections"
 
 export const metadata: Metadata = {
-  title: "Clients & Portfolio | Charvex Global LLP",
+  title: "Client Projects & Platforms | Charvex Global LLP",
   description:
-    "Our Top 10 Projects showcase demonstrating Charvex Global LLP's work across school management, education, corporate, business, and manufacturing websites plus internal platforms.",
+    "Explore Charvex Global LLP's client projects and internal platforms across education, corporate, business and manufacturing.",
 }
 
 export default function ProjectsPage() {
   return (
     <main className="w-full min-h-screen bg-[#F6F5F1]">
-      <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
+      <section className="w-full border-b border-[#E4E4DF] bg-[#F6F5F1] pb-16 pt-32 grid-blueprint sm:pb-20 sm:pt-36">
         <div className="frame-full">
           <Reveal>
-            <div className="eyebrow-mono mb-4">Selected Client Deployments &amp; Platforms</div>
-            <h1 className="display-hero text-[#111318] max-w-[16ch] mb-6">
-              Our Top 10 Projects
+            <div className="eyebrow-mono mb-4">Selected client deployments &amp; platforms</div>
+            <h1 className="display-hero mb-6 max-w-[16ch] text-[#111318]">
+              Work built to <span className="text-[#2563EB]">make a difference.</span>
             </h1>
-            <p className="text-lg sm:text-xl text-[#525866] leading-relaxed max-w-2xl">
-              Showcase of successful projects that demonstrate our expertise and commitment to excellence.
+            <p className="max-w-2xl text-lg leading-relaxed text-[#525866] sm:text-xl">
+              Explore client websites and digital platforms delivered across education, corporate, business and manufacturing.
             </p>
           </Reveal>
         </div>

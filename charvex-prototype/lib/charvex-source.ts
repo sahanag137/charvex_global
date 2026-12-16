@@ -92,6 +92,7 @@ export const brandAssets = {
   documents: {
     companyProfilePdf: "https://www.charvexglobal.com/profile.pdf",
     incorporationCertAboutPdf: "https://www.charvexglobal.com/charvex%20llpin.pdf",
+    incorporationCertPdf: "https://www.charvexglobal.com/charvex%20llpin.pdf",
     incorporationCertJourneyPdf: "https://journey.charvexglobal.com/llpin.pdf",
   },
   externalPortals: {
@@ -108,7 +109,7 @@ export const homepageContent = {
   heroCtas: {
     primary: { label: "Get Started", href: "/contact" },
     secondary: { label: "Explore Services", href: "/services" },
-    journey: { label: "Our Visionary Journey", href: "https://journey.charvexglobal.com" },
+    journey: { label: "Our Visionary Journey", href: "/journey" },
   },
   identityPillars: [
     {
@@ -237,7 +238,8 @@ export const servicesList: ServiceItem[] = [
 ]
 
 export const aboutPageContent = {
-  heading: "About Charvex Global LLP",
+  heading: "About Charvex",
+
   introParagraph:
     "Charvex Global LLP is a forward-thinking IT consulting and technology services company committed to helping businesses achieve digital excellence. We specialize in delivering custom software development, cloud solutions, and strategic technology consulting designed to accelerate growth, enhance efficiency, and empower innovation.",
   // Note: Source sentence on charvexglobal.com/about ends unfinished ("...and delivering"). Preserved verbatim here for fidelity.
@@ -431,12 +433,11 @@ export const charvexPlatforms: PlatformItem[] = [
     slug: "charvex-journey",
     index: "P-03",
     name: "Charvex Journey",
-    tag: "Official Timeline & Incorporation Chronicle",
+    tag: "Animated Timeline & Incorporation Chronicle",
     description:
-      "Interactive company milestone portal documenting Charvex Global's founding, internship growth, client launches, and MCA incorporation under LLPIN ACW-4414.",
-    url: "https://journey.charvexglobal.com/",
-    external: true,
-    screenshot: "/projects/platform-journey.png",
+      "Interactive company milestone experience documenting Charvex Global's founding, internship growth, client launches, and MCA incorporation under LLPIN ACW-4414.",
+    url: "/journey",
+    external: false,
   },
 ]
 
@@ -632,7 +633,7 @@ export const visionaryJourneyMilestones: JourneyMilestone[] = [
     title: "Charvex Global LLP Incorporated",
     description:
       "Charvex Global LLP was officially incorporated with a bold vision to redefine IT consulting and deliver enterprise-grade technology solutions.",
-    linkUrl: "https://journey.charvexglobal.com/llpin.pdf",
+    linkUrl: "https://www.charvexglobal.com/charvex%20llpin.pdf",
     linkLabel: "Incorporation Certificate",
   },
 ]

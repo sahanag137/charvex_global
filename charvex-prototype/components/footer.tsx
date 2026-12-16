@@ -190,14 +190,9 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={brandAssets.externalPortals.visionaryJourney}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    Visionary Journey ↗
-                  </a>
+                  <Link href="/journey" className="hover:text-white transition-colors">
+                    Visionary Journey
+                  </Link>
                 </li>
               </ul>
             </div>

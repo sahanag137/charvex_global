@@ -143,14 +143,12 @@ export function HeroStage() {
           <div className="font-mono-tech uppercase tracking-[0.14em] text-[#717786]">
             Web Development · ERP Systems · Machine Learning · UI/UX · AI &amp; Data Science · DevOps
           </div>
-          <a
-            href={brandAssets.externalPortals.visionaryJourney}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/journey"
             className="font-mono-tech uppercase tracking-[0.12em] text-[#2563EB] hover:underline inline-flex items-center gap-1"
           >
-            journey.charvexglobal.com <ArrowUpRight size={13} />
-          </a>
+            Our Visionary Journey <ArrowUpRight size={13} />
+          </Link>
         </div>
       </div>
     </section>

@@ -205,3 +205,15 @@
     }
   }
 }
+
+/* About page motion: show everything in its final state for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  .cx-reveal { opacity: 1 !important; transform: none !important; }
+  .cx-draw { opacity: 1 !important; stroke-dasharray: none !important; }
+  .cx-ambient { display: none !important; }
+}
+.about-heading {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1em;
+}

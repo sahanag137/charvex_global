@@ -1,41 +1,32 @@
 import type { Metadata } from "next"
-import { ExternalLink } from "lucide-react"
-import { brandAssets } from "@/lib/charvex-source"
+import { Compass } from "lucide-react"
 import { Reveal } from "@/components/motion-primitives"
 import { JourneyShowcase } from "@/components/journey-showcase"
 import { FinalCtaBand } from "@/components/home-sections"
 
 export const metadata: Metadata = {
-  title: "Journey - Charvex Global Timeline",
+  title: "Visionary Journey | Charvex Global LLP",
   description:
-    "A timeline of growth and milestones for Charvex Global LLP from founding in May 2025 to incorporation.",
+    "Explore the milestones, partnerships and company history of Charvex Global LLP through its interactive timeline.",
 }
 
 export default function JourneyPage() {
   return (
     <main className="w-full min-h-screen bg-[#F6F5F1]">
-      <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
-        <div className="frame-full flex flex-wrap items-end justify-between gap-6">
+      <section className="relative w-full overflow-hidden pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
+        <div aria-hidden="true" className="pointer-events-none absolute right-[-5rem] top-20 h-72 w-72 rounded-full border border-[#2563EB]/10 sm:h-[28rem] sm:w-[28rem]" />
+        <div className="frame-full relative">
           <Reveal>
-            <div className="eyebrow-mono mb-4">Our Visionary Journey</div>
+            <div className="eyebrow-mono mb-4 flex items-center gap-2">
+              <Compass size={14} />
+              The story behind the work
+            </div>
             <h1 className="display-hero text-[#111318] max-w-[16ch] mb-5">
-              Our <span className="text-[#2563EB]">Journey</span>
+              Built through <span className="text-[#2563EB]">milestones.</span>
             </h1>
-            <p className="text-lg sm:text-xl text-[#525866] leading-relaxed max-w-xl">
-              A timeline of growth and milestones.
+            <p className="text-lg sm:text-xl text-[#525866] leading-relaxed max-w-2xl">
+              From an early vision to a growing technology partner, explore the moments that have shaped Charvex Global.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <a
-              href={brandAssets.externalPortals.visionaryJourney}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta-pill-dark"
-            >
-              <span>Open Live Journey Portal</span>
-              <ExternalLink size={15} />
-            </a>
           </Reveal>
         </div>
       </section>
