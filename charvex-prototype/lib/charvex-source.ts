@@ -419,16 +419,16 @@ export const charvexPlatforms: PlatformItem[] = [
     screenshot: "/projects/platform-helpdesk.png",
   },
   {
-    slug: "charvex-internship-courses",
-    index: "P-02",
-    name: "Charvex Internship & Courses",
-    tag: "Talent & Practical Learning Portal",
-    description:
-      "Structured internship and learning platform supporting emerging professionals across software development, data science, AI, design, and DevOps tracks.",
-    // Preserved verbatim from live /careers link (flagged in audit report)
-    url: "https://internshi.charvexglobal.com/",
-    external: true,
-  },
+  slug: "charvex-internship-courses",
+  index: "P-02",
+  name: "Charvex Internship & Courses",
+  tag: "Talent & Practical Learning Portal",
+  description:
+    "Structured internship and learning platform supporting emerging professionals across software development, data science, AI, design, and DevOps tracks.",
+  url: "https://internships.charvexglobal.com/",
+  external: true,
+  screenshot: "/projects/platform-internship.png",
+},
   {
     slug: "charvex-journey",
     index: "P-03",
@@ -438,6 +438,7 @@ export const charvexPlatforms: PlatformItem[] = [
       "Interactive company milestone experience documenting Charvex Global's founding, internship growth, client launches, and MCA incorporation under LLPIN ACW-4414.",
     url: "/journey",
     external: false,
+    screenshot: "/projects/platform-journey.png",
   },
 ]
 
