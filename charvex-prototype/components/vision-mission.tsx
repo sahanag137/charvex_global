@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, type Variants } from "framer-motion"
+import { motion, useReducedMotion, type Variants } from "framer-motion"
 import { Eye, Target, type LucideIcon } from "lucide-react"
 
 interface DirectionContent {
@@ -72,29 +72,44 @@ interface DirectionCardProps {
   delay: number
 }
 
+const barVariants: Variants = {
+  hidden: { scaleX: 0, opacity: 0.4 },
+  visible: {
+    scaleX: 1,
+    opacity: 1,
+    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
 function DirectionCard({ content, tag, Icon, Watermark, tone, delay }: DirectionCardProps) {
   const t = toneStyles[tone]
+  const reduceMotion = !!useReducedMotion()
+
   return (
     <motion.article
       variants={cardVariants}
       custom={delay}
-      initial="hidden"
+      initial={reduceMotion ? false : "hidden"}
       // once:false so the card eases out when leaving the viewport and back in when returning.
       whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
-      whileHover={{ y: -5, transition: { type: "spring", stiffness: 320, damping: 26 } }}
+      viewport={{ once: false, amount: "some" }}
+      whileHover={reduceMotion ? undefined : { y: -5, transition: { type: "spring", stiffness: 320, damping: 26 } }}
       className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] border p-7 sm:p-10 transition-[border-color,box-shadow] duration-300 ${t.card}`}
     >
-      <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${t.bar}`} />
+      <motion.div
+        aria-hidden="true"
+        variants={barVariants}
+        className={`cx-draw absolute inset-x-0 top-0 h-1 origin-left bg-gradient-to-r ${t.bar}`}
+      />
       <Watermark
         aria-hidden="true"
         strokeWidth={1}
-        className={`pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 sm:h-72 sm:w-72 ${t.watermark}`}
+        className={`pointer-events-none absolute -bottom-10 -right-8 h-56 w-56 sm:h-72 sm:w-72 transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] ${t.watermark}`}
       />
 
       <div className="relative flex items-center gap-4">
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 ${t.iconTile}`}
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105 ${t.iconTile}`}
         >
           <Icon size={26} strokeWidth={1.75} />
         </div>
@@ -113,10 +128,10 @@ function DirectionCard({ content, tag, Icon, Watermark, tone, delay }: Direction
           <motion.li
             key={point}
             variants={itemVariants}
-            className={`flex items-start gap-4 rounded-xl px-2 py-3.5 transition-colors duration-200 ${t.rowHover}`}
+            className={`group/row flex items-start gap-4 rounded-xl px-2 py-3.5 transition-[background-color,transform] duration-200 ease-out hover:translate-x-1 ${t.rowHover}`}
           >
             <span
-              className={`mt-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded-full border px-1.5 font-mono-tech text-[0.68rem] font-medium ${t.index}`}
+              className={`mt-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded-full border px-1.5 font-mono-tech text-[0.68rem] font-medium transition-transform duration-200 group-hover/row:scale-105 ${t.index}`}
             >
               {String(i + 1).padStart(2, "0")}
             </span>

@@ -1,16 +1,52 @@
+
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.charvexglobal.com"
+  const baseUrl = "https://charvexglobal-charvex-prototype-silk.vercel.app"
   const lastModified = new Date()
 
   return [
-    { url: `${baseUrl}/`, lastModified },
-    { url: `${baseUrl}/about`, lastModified },
-    { url: `${baseUrl}/services`, lastModified },
-    { url: `${baseUrl}/projects`, lastModified },
-    { url: `${baseUrl}/journey`, lastModified },
-    { url: `${baseUrl}/careers`, lastModified },
-    { url: `${baseUrl}/contact`, lastModified },
+    {
+      url: `${baseUrl}/`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/services`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/projects`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/journey`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/careers`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ]
 }

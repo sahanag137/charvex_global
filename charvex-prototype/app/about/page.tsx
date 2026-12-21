@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight, Compass, FileText, Globe2, Handshake, Headphones, Cpu } from "lucide-react"
 import { aboutPageContent, brandAssets, homepageContent } from "@/lib/charvex-source"
-import { Reveal, SectionIntro } from "@/components/motion-primitives"
+import { Reveal, ScrollRule, SectionIntro } from "@/components/motion-primitives"
 import { FinalCtaBand } from "@/components/home-sections"
 import { ScrollRevealText } from "@/components/scroll-reveal-text"
-import { DrawPath, Item, Stagger } from "@/components/about-motion"
+import { DrawNode, DrawPath, Item, ScrollDrift, ScrollProgressRail, Stagger } from "@/components/about-motion"
 import { AboutShowcase } from "@/components/about-showcase"
 import { VisionMission } from "@/components/vision-mission"
 export const metadata: Metadata = {
@@ -100,54 +100,59 @@ export default function AboutPage() {
       {/* Founding & Incorporation Story Split */}
       <section className="w-full bg-white py-20 sm:py-24 border-y border-[#E4E4DF]">
         <div className="frame-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <Stagger className="lg:col-span-6 space-y-6">
-            <Item className="eyebrow-mono">01 / Foundation</Item>
-            <Item>
-              <h2 className="display-section text-[#111318]">
-                Founded in 2025, structured as an LLP in 2026.
-              </h2>
-            </Item>
-            <Item>
-              <p className="text-base sm:text-lg text-[#525866] leading-relaxed">
-                {aboutPageContent.foundingParagraph1}
-              </p>
-            </Item>
-            <Item>
-              <p className="text-base text-[#525866] leading-relaxed">
-                {aboutPageContent.foundingParagraph2}
-              </p>
-            </Item>
-          </Stagger>
+          <ScrollProgressRail className="lg:col-span-6">
+            <Stagger className="space-y-6">
+              <Item className="eyebrow-mono">01 / Foundation</Item>
+              <Item>
+                <h2 className="display-section text-[#111318]">
+                  Founded in 2025, structured as an LLP in 2026.
+                </h2>
+              </Item>
+              <Item>
+                <p className="text-base sm:text-lg text-[#525866] leading-relaxed">
+                  {aboutPageContent.foundingParagraph1}
+                </p>
+              </Item>
+              <Item>
+                <p className="text-base text-[#525866] leading-relaxed">
+                  {aboutPageContent.foundingParagraph2}
+                </p>
+              </Item>
+            </Stagger>
+          </ScrollProgressRail>
 
-          <Stagger className="lg:col-span-6 space-y-6" delay={0.15}>
-            <Item>
-            <div className="p-7 sm:p-9 rounded-2xl bg-[#F6F5F1] border border-[#E4E4DF] space-y-5 transition-[translate,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-[3px] hover:shadow-[0_14px_34px_-18px_rgba(17,19,24,0.22)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E4E4DF]">
-                <span className="eyebrow-mono">Official Incorporation</span>
-                <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-white border border-[#E4E4DF] text-[#111318]">
-                  LLPIN: {brandAssets.llpin}
-                </span>
-              </div>
-              <p className="text-sm sm:text-base text-[#111318] leading-relaxed">
-                {aboutPageContent.incorporationParagraph1}
-              </p>
-              <p className="text-sm text-[#525866] leading-relaxed">
-                {aboutPageContent.incorporationParagraph2}
-              </p>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  href="/journey"
-                  className="font-mono-tech text-xs text-[#2563EB] hover:underline inline-flex items-center gap-1"
-                >
-                  Explore Our Visionary Journey{" "}
-                  <Item kind="icon">
-                    <ArrowUpRight size={13} />
-                  </Item>
-                </Link>
-              </div>
-            </div>
-            </Item>
-          </Stagger>
+          <ScrollDrift className="lg:col-span-6" offset={16}>
+            <Stagger className="space-y-6" delay={0.14}>
+              <Item>
+                <div className="group relative overflow-hidden p-7 sm:p-9 rounded-2xl bg-[#F6F5F1] border border-[#E4E4DF] space-y-5 transition-[translate,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-[3px] hover:border-[#2563EB]/35 hover:shadow-[0_18px_40px_-18px_rgba(37,99,235,0.2)]">
+                  <ScrollRule className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#2563EB] to-[#0EA5E9]" delay={0.12} />
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E4E4DF]">
+                    <span className="eyebrow-mono">Official Incorporation</span>
+                    <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-white border border-[#E4E4DF] text-[#111318] transition-colors duration-300 group-hover:border-[#2563EB]/35">
+                      LLPIN: {brandAssets.llpin}
+                    </span>
+                  </div>
+                  <p className="text-sm sm:text-base text-[#111318] leading-relaxed">
+                    {aboutPageContent.incorporationParagraph1}
+                  </p>
+                  <p className="text-sm text-[#525866] leading-relaxed">
+                    {aboutPageContent.incorporationParagraph2}
+                  </p>
+                  <div className="pt-2 flex flex-wrap gap-3">
+                    <Link
+                      href="/journey"
+                      className="group/link font-mono-tech text-xs text-[#2563EB] hover:underline inline-flex items-center gap-1"
+                    >
+                      Explore Our Visionary Journey{" "}
+                      <Item kind="icon" className="inline-flex">
+                        <ArrowUpRight size={13} className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      </Item>
+                    </Link>
+                  </div>
+                </div>
+              </Item>
+            </Stagger>
+          </ScrollDrift>
         </div>
       </section>
 
@@ -158,6 +163,7 @@ export default function AboutPage() {
             eyebrow="02 / Direction"
             title="Vision & Mission"
             description="Guiding long-term digital value, engineering excellence, and industry-ready technology talent."
+            replay
             className="mb-12"
           />
 
@@ -188,9 +194,12 @@ export default function AboutPage() {
 
           {/* Decorative line linking the three pillars. */}
           <Stagger className="mb-6 hidden md:block">
-            <svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" className="h-3 w-full text-sky-400/40">
-              <DrawPath d="M166 12 V6 H834 V12" />
-              <DrawPath d="M500 6 V12" />
+            <svg viewBox="0 0 1000 18" preserveAspectRatio="none" aria-hidden="true" className="h-4 w-full text-sky-400/45 overflow-visible">
+              <DrawPath d="M166 14 V6 H834 V14" />
+              <DrawPath d="M500 6 V14" />
+              <DrawNode cx={166} cy={14} r={3} className="text-sky-300" />
+              <DrawNode cx={500} cy={14} r={3} className="text-sky-300" />
+              <DrawNode cx={834} cy={14} r={3} className="text-sky-300" />
             </svg>
           </Stagger>
 
@@ -200,19 +209,19 @@ export default function AboutPage() {
               return (
                 <Stagger key={item.title} delay={i * 0.1}>
                   <Item className="h-full">
-                  <div className="p-8 rounded-2xl border border-white/15 bg-white/[0.04] h-full space-y-5 transition-[translate,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-[3px] hover:border-sky-400/30">
-                    <Item kind="icon" className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
-                      <Icon size={22} />
-                    </Item>
-                    <div>
-                      <h3 className="font-display font-bold text-2xl text-white mb-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-white/70 leading-relaxed">
-                        {item.description}
-                      </p>
+                    <div className="group p-8 rounded-2xl border border-white/15 bg-white/[0.04] h-full space-y-5 transition-[translate,box-shadow,border-color,background-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-sky-400/40 hover:bg-white/[0.065] hover:shadow-[0_20px_44px_-20px_rgba(14,165,233,0.3)]">
+                      <Item kind="icon" className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-300 transition-transform duration-300 ease-out group-hover:scale-105 group-hover:text-sky-200">
+                        <Icon size={22} />
+                      </Item>
+                      <div>
+                        <h3 className="font-display font-bold text-2xl text-white mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </Item>
                 </Stagger>
               )

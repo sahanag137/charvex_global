@@ -14,23 +14,48 @@ interface RevealProps {
   y?: number
   className?: string
   style?: React.CSSProperties
+  /** Replay the reveal each time the block re-enters the viewport. */
+  replay?: boolean
 }
 
-export function Reveal({ children, delay = 0, y = 24, className, style }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 24, className, style, replay = false }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-40px" })
+  const inView = useInView(ref, { once: !replay, margin: replay ? "0px" : "-40px" })
 
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      animate={inView ? { opacity: 1, y: 0 } : replay ? { opacity: 0, y } : {}}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+      className={cn("cx-reveal", className)}
       style={style}
     >
       {children}
     </motion.div>
+  )
+}
+
+interface ScrollRuleProps {
+  className?: string
+  origin?: "left" | "center" | "right"
+  delay?: number
+}
+
+/** Thin divider rule that draws smoothly on scroll and reverses naturally when leaving view. */
+export function ScrollRule({ className, origin = "left", delay = 0 }: ScrollRuleProps) {
+  const originClass =
+    origin === "center" ? "origin-center" : origin === "right" ? "origin-right" : "origin-left"
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ scaleX: 0, opacity: 0.35 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: false, amount: "some" }}
+      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={cn("cx-draw h-px w-full bg-[#E4E4DF]", originClass, className)}
+    />
   )
 }
 

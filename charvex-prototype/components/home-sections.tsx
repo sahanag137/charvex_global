@@ -304,6 +304,7 @@ export function SelectedWorkBand() {
           eyebrow="04 / Selected Work"
           title="Client systems and platforms live in production."
           description="Preserving every verified client deployment delivered by Charvex Global alongside our internal ecosystem portals."
+          replay
           rightSlot={
             <div className="flex items-center gap-4">
               <span className="font-mono-tech text-xs text-[#2563EB]">
@@ -321,10 +322,10 @@ export function SelectedWorkBand() {
         {/* MSH 4-column desktop showcase grid with Nexvia perspective hover */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-14">
           {featuredList.map((project, idx) => (
-            <Reveal key={project.slug} delay={idx * 0.06}>
+            <Reveal key={project.slug} delay={idx * 0.06} replay>
               <article
                 onMouseEnter={() => setActiveSpotlight(idx)}
-                className="group bg-white border border-[#E4E4DF] rounded-2xl p-4 h-full flex flex-col justify-between transition-all duration-300 hover:border-[#2563EB]/60 hover:shadow-[0_18px_42px_rgba(17,19,24,0.08)]"
+                className="group bg-white border border-[#E4E4DF] rounded-2xl p-4 h-full flex flex-col justify-between transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-[#2563EB]/60 hover:shadow-[0_18px_42px_rgba(17,19,24,0.08)]"
               >
                 <div>
                   <ProjectPreviewFrame project={project} compact />
@@ -338,7 +339,7 @@ export function SelectedWorkBand() {
                         {project.index}
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-xl text-[#111318]">
+                    <h3 className="font-display font-bold text-xl text-[#111318] transition-colors duration-200 group-hover:text-[#2563EB]">
                       {project.name}
                     </h3>
                     <p className="text-sm text-[#525866] leading-relaxed">
@@ -352,10 +353,10 @@ export function SelectedWorkBand() {
                     href={project.visitUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-[#111318] hover:text-[#2563EB] transition-colors"
+                    className="group/link inline-flex items-center gap-1.5 text-xs font-display font-semibold text-[#111318] hover:text-[#2563EB] transition-colors"
                   >
                     Visit Website
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                   </a>
                   <span className="font-mono-tech text-[10px] text-[#717786] truncate">
                     {project.technologies.join(" · ")}
@@ -367,58 +368,74 @@ export function SelectedWorkBand() {
         </div>
 
         {/* Dedicated Charvex Platforms Strip */}
-        <div className="bg-white border border-[#E4E4DF] rounded-2xl p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E4E4DF]">
-            <div>
-              <div className="eyebrow-mono mb-1">Charvex Ecosystem</div>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#111318]">
-                Three proprietary portals powering support, talent, and history
-              </h3>
-            </div>
-            <Link
-              href="/projects#platforms"
-              className="font-display text-sm font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1"
-            >
-              Inspect Platforms <ArrowUpRight size={14} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {charvexPlatforms.map((platform) => (
-              <a
-                key={platform.slug}
-                href={platform.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-5 rounded-xl bg-[#F6F5F1] border border-[#E4E4DF] hover:border-[#2563EB] transition-all flex flex-col justify-between gap-4"
+        <Reveal replay>
+          <div className="bg-white border border-[#E4E4DF] rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(17,19,24,0.03)]">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E4E4DF]">
+              <div>
+                <div className="eyebrow-mono mb-1">Charvex Ecosystem</div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-[#111318]">
+                  Three proprietary portals powering support, talent, and history
+                </h3>
+              </div>
+              <Link
+                href="/projects#platforms"
+                className="group font-display text-sm font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono-tech text-[11px] text-[#2563EB]">
-                      {platform.index}
+                Inspect Platforms{" "}
+                <ArrowUpRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {charvexPlatforms.map((platform) => {
+                const cardClass =
+                  "group p-5 rounded-xl bg-[#F6F5F1] border border-[#E4E4DF] hover:border-[#2563EB] hover:bg-white hover:-translate-y-0.5 transition-[border-color,background-color,transform,box-shadow] duration-300 hover:shadow-[0_14px_30px_-18px_rgba(37,99,235,0.22)] flex flex-col justify-between gap-4"
+                const inner = (
+                  <>
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-mono-tech text-[11px] text-[#2563EB]">
+                          {platform.index}
+                        </span>
+                        <ArrowUpRight
+                          size={15}
+                          className="text-[#717786] group-hover:text-[#2563EB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+                        />
+                      </div>
+                      <h4 className="font-display font-bold text-lg text-[#111318] transition-colors group-hover:text-[#2563EB]">
+                        {platform.name}
+                      </h4>
+                      <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#717786] mt-0.5 mb-2.5">
+                        {platform.tag}
+                      </div>
+                      <p className="text-sm text-[#525866] leading-relaxed">
+                        {platform.description}
+                      </p>
+                    </div>
+                    <span className="font-mono-tech text-xs text-[#2563EB]">
+                      {platform.external ? "Open Portal ↗" : "Explore Journey →"}
                     </span>
-                    <ArrowUpRight
-                      size={15}
-                      className="text-[#717786] group-hover:text-[#2563EB] transition-colors"
-                    />
-                  </div>
-                  <h4 className="font-display font-bold text-lg text-[#111318]">
-                    {platform.name}
-                  </h4>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#717786] mt-0.5 mb-2.5">
-                    {platform.tag}
-                  </div>
-                  <p className="text-sm text-[#525866] leading-relaxed">
-                    {platform.description}
-                  </p>
-                </div>
-                <span className="font-mono-tech text-xs text-[#2563EB]">
-                  Open Portal ↗
-                </span>
-              </a>
-            ))}
+                  </>
+                )
+                return platform.external ? (
+                  <a
+                    key={platform.slug}
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardClass}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <Link key={platform.slug} href={platform.url} className={cardClass}>
+                    {inner}
+                  </Link>
+                )
+              })}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
