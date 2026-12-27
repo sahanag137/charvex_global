@@ -49,3 +49,7 @@ Thumbs.db
 **/Thumbs.db
 desktop.ini
 **/desktop.ini
+
+# Careers portal local application storage (contains candidate PII & private resumes)
+charvex-prototype/data/
+**/data/resumes/

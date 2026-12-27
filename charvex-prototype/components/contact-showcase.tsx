@@ -76,7 +76,7 @@ export function ContactShowcase() {
     "w-full px-4 py-3 rounded-xl bg-white border border-[#E4E4DF] text-sm sm:text-base text-[#111318] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#2563EB]"
 
   return (
-    <section className="w-full bg-white py-16 sm:py-24 border-b border-[#E4E4DF]">
+    <section className="w-full bg-[var(--surface-primary)] py-16 sm:py-24 border-b border-[#E4E4DF]">
       <div className="frame-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left: Preserved Channels & Bengaluru Address */}
         <div className="lg:col-span-5 space-y-5">
@@ -121,10 +121,10 @@ export function ContactShowcase() {
               href={href}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
-              className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#F6F5F1] border border-[#E4E4DF] hover:border-[#2563EB] transition-colors group"
+              className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#E4E4DF] hover:border-[#2563EB]/45 transition-colors group"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white border border-[#E4E4DF] flex items-center justify-center text-[#2563EB]">
+                <div className="w-10 h-10 rounded-xl bg-[#F6F5F1] border border-[#E4E4DF] flex items-center justify-center text-[#111318] group-hover:text-[#2563EB] transition-colors">
                   <Icon size={17} />
                 </div>
                 <div>
@@ -145,15 +145,15 @@ export function ContactShowcase() {
             href={brandAssets.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block p-5 rounded-2xl bg-[#0D1017] text-white space-y-2 hover:bg-[#161B26] transition-colors"
+            className="block p-5 rounded-2xl bg-white border border-[#E4E4DF] space-y-2 hover:border-[#2563EB]/45 transition-colors"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-sky-400 inline-flex items-center gap-1.5">
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#2563EB] inline-flex items-center gap-1.5">
                 <MapPin size={12} /> Registered Office
               </span>
-              <ExternalLink size={13} className="text-white/60" />
+              <ExternalLink size={13} className="text-[#717786]" />
             </div>
-            <div className="text-sm text-white/85 leading-relaxed">
+            <div className="text-sm text-[#525866] leading-relaxed">
               {brandAssets.addressLines.map((line) => (
                 <div key={line}>{line}</div>
               ))}
@@ -166,7 +166,7 @@ export function ContactShowcase() {
               href={brandAssets.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full border border-[#E4E4DF] bg-[#F6F5F1] text-xs font-mono-tech text-[#111318] hover:border-[#2563EB]"
+              className="px-4 py-2 rounded-full border border-[#E4E4DF] bg-white text-xs font-mono-tech text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB]"
             >
               LinkedIn ↗
             </a>
@@ -174,7 +174,7 @@ export function ContactShowcase() {
               href={brandAssets.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full border border-[#E4E4DF] bg-[#F6F5F1] text-xs font-mono-tech text-[#111318] hover:border-[#2563EB]"
+              className="px-4 py-2 rounded-full border border-[#E4E4DF] bg-white text-xs font-mono-tech text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB]"
             >
               Instagram ↗
             </a>
@@ -183,10 +183,10 @@ export function ContactShowcase() {
 
         {/* Right: Send an Enquiry Form */}
         <div className="lg:col-span-7">
-          <div className="rounded-3xl bg-[#F6F5F1] border border-[#E4E4DF] p-7 sm:p-10">
+          <div className="rounded-3xl bg-white border border-[#E4E4DF] p-7 sm:p-10 shadow-[0_14px_38px_rgba(17,19,24,0.05)]">
             {state === "success" ? (
-              <div className="py-12 px-4 text-center space-y-4 bg-white rounded-2xl border border-[#E4E4DF]">
-                <CheckCircle2 size={50} className="text-[#2563EB] mx-auto" />
+              <div className="py-12 px-4 text-center space-y-4 bg-[#F6F5F1] rounded-2xl border border-[#E4E4DF]">
+                <CheckCircle2 size={50} className="text-emerald-600 mx-auto" />
                 <h2 className="font-display font-bold text-2xl text-[#111318]">
                   Enquiry Sent
                 </h2>
@@ -194,7 +194,7 @@ export function ContactShowcase() {
                   Thank you for contacting Charvex Global LLP. Our team will get back to you promptly.
                 </p>
                 {referenceId && (
-                  <div className="inline-block px-3 py-1 rounded-full bg-[#F6F5F1] border border-[#E4E4DF] font-mono-tech text-xs text-[#525866]">
+                  <div className="inline-block px-3 py-1 rounded-full bg-white border border-[#E4E4DF] font-mono-tech text-xs text-[#2563EB]">
                     Reference: {referenceId}
                   </div>
                 )}
@@ -202,7 +202,7 @@ export function ContactShowcase() {
                   <button
                     type="button"
                     onClick={() => setState("idle")}
-                    className="cta-pill-light"
+                    className="cta-pill-dark"
                   >
                     Send Another Enquiry
                   </button>

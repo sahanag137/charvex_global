@@ -1,33 +1,50 @@
 import type { Metadata } from "next"
+import { buildBreadcrumbSchema, createPageMetadata } from "@/lib/seo"
+import { StructuredData } from "@/components/structured-data"
 import { Reveal } from "@/components/motion-primitives"
 import { ProjectsPortfolio } from "@/components/projects-portfolio"
 import { FinalCtaBand } from "@/components/home-sections"
 
-export const metadata: Metadata = {
-  title: "Client Projects & Platforms | Charvex Global LLP",
+export const metadata: Metadata = createPageMetadata({
+  title: "Client Projects & Digital Platforms Portfolio",
   description:
-    "Explore Charvex Global LLP's client projects and internal platforms across education, corporate, business and manufacturing.",
-}
+    "Explore Charvex Global LLP's delivered client websites, ERP portals, institutional platforms, and internal Charvex digital products across education, business, and manufacturing.",
+  path: "/projects",
+  keywords: [
+    "Charvex Global Projects",
+    "Website Development Company in Bangalore Portfolio",
+    "School Management ERP Case Studies",
+    "Custom Software Development Portfolio",
+  ],
+})
 
 export default function ProjectsPage() {
   return (
-    <main className="w-full min-h-screen bg-[#F6F5F1]">
-      <section className="w-full border-b border-[#E4E4DF] bg-[#F6F5F1] pb-16 pt-32 grid-blueprint sm:pb-20 sm:pt-36">
+    <main className="w-full min-h-screen bg-[#F6F5F1] grid-blueprint">
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ])}
+      />
+
+      {/* Full-Width Portfolio Hero */}
+      <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
         <div className="frame-full">
           <Reveal>
-            <div className="eyebrow-mono mb-4">Selected client deployments &amp; platforms</div>
-            <h1 className="display-hero mb-6 max-w-[16ch] text-[#111318]">
-              Work built to <span className="text-[#2563EB]">make a difference.</span>
+            <div className="eyebrow-mono mb-4">01 / Selected Work &amp; Ecosystem</div>
+            <h1 className="display-hero text-[#111318] max-w-[16ch] mb-6">
+              Our Clients &amp; Flagship Platforms.
             </h1>
-            <p className="max-w-2xl text-lg leading-relaxed text-[#525866] sm:text-xl">
-              Explore client websites and digital platforms delivered across education, corporate, business and manufacturing.
+            <p className="text-lg sm:text-xl text-[#525866] leading-relaxed max-w-3xl">
+              Production websites, institutional management portals, and digital experiences designed and engineered by Charvex Global LLP across education, corporate enterprise, staffing, and timber manufacturing.
             </p>
           </Reveal>
         </div>
       </section>
 
       <ProjectsPortfolio />
-      <FinalCtaBand />
+      <FinalCtaBand tone="page" showGrid />
     </main>
   )
 }

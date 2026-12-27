@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Layers, X } from "lucide-react"
@@ -115,17 +115,80 @@ function PlatformCard({
   )
 }
 
+const AUTO_SCROLL_SPEED_PX_PER_SEC = 52
+const ESTIMATED_CARD_STRIDE_PX = 364
+const INTERACTION_RESUME_DELAY_MS = 1400
+
 export function ProjectsPortfolio() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All")
   const [focusedIndex, setFocusedIndex] = useState(0)
   const [inspectProject, setInspectProject] = useState<ClientProject | null>(null)
+  const [repeatCount, setRepeatCount] = useState(2)
   const railRef = useRef<HTMLDivElement>(null)
+  const primaryGroupRef = useRef<HTMLDivElement>(null)
+  const scrollPosRef = useRef(0)
+  const hoveredCardKeysRef = useRef<Set<string>>(new Set())
+  const isFocusedRef = useRef(false)
+  const isPointerDownRef = useRef(false)
+  const resumeAtRef = useRef(0)
+  const focusedIndexRef = useRef(0)
   const reduceMotion = !!useReducedMotion()
 
-  const filtered =
-    selectedCategory === "All"
-      ? clientProjects
-      : clientProjects.filter((project) => project.category === selectedCategory)
+  const filtered = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? clientProjects
+        : clientProjects.filter((project) => project.category === selectedCategory),
+    [selectedCategory]
+  )
+
+  const cycleItems = useMemo(() => {
+    const items: Array<{ project: ClientProject; sourceIndex: number; cycleKey: string }> = []
+    if (filtered.length === 0) return items
+    const copies = reduceMotion ? 1 : repeatCount
+    for (let copy = 0; copy < copies; copy++) {
+      for (let i = 0; i < filtered.length; i++) {
+        items.push({
+          project: filtered[i],
+          sourceIndex: i,
+          cycleKey: `${filtered[i].slug}-c${copy}`,
+        })
+      }
+    }
+    return items
+  }, [filtered, repeatCount, reduceMotion])
+
+  // Dynamically determine how many visual repetitions fill the rail cleanly for any project count (1, 3, 6, 9...)
+  const measureRepeatCount = useCallback(() => {
+    if (reduceMotion || !railRef.current || filtered.length === 0) {
+      setRepeatCount(1)
+      return
+    }
+    const viewportWidth = railRef.current.clientWidth || window.innerWidth
+    const sampleCard = railRef.current.querySelector<HTMLElement>("[data-project-card]")
+    const cardWidth = sampleCard ? sampleCard.offsetWidth : 340
+    const cardStride = Math.max(1, cardWidth + 24)
+    const baseGroupWidth = filtered.length * cardStride
+    const needed = Math.max(1, Math.ceil((viewportWidth + cardStride) / baseGroupWidth))
+    setRepeatCount((prev) => (prev === needed ? prev : needed))
+  }, [filtered.length, reduceMotion])
+
+  useEffect(() => {
+    measureRepeatCount()
+    if (!railRef.current || typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(() => measureRepeatCount())
+    observer.observe(railRef.current)
+    return () => observer.disconnect()
+  }, [measureRepeatCount])
+
+  useEffect(() => {
+    scrollPosRef.current = 0
+    focusedIndexRef.current = 0
+    hoveredCardKeysRef.current.clear()
+    if (railRef.current) {
+      railRef.current.scrollLeft = 0
+    }
+  }, [selectedCategory, filtered.length])
 
   useEffect(() => {
     if (!inspectProject) return
@@ -136,11 +199,117 @@ export function ProjectsPortfolio() {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [inspectProject])
 
+  // Continuous seamless automatic horizontal scrolling with constant px/s speed
+  useEffect(() => {
+    if (reduceMotion || filtered.length === 0) return
+
+    let frameId = 0
+    let lastTime = performance.now()
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+
+      const rail = railRef.current
+      const primaryGroup = primaryGroupRef.current
+      const paused =
+        !rail ||
+        !primaryGroup ||
+        document.hidden ||
+        hoveredCardKeysRef.current.size > 0 ||
+        isFocusedRef.current ||
+        isPointerDownRef.current ||
+        inspectProject !== null ||
+        now < resumeAtRef.current
+
+      if (!paused && rail && primaryGroup) {
+        const halfWidth = primaryGroup.offsetWidth
+        if (halfWidth > 0) {
+          let nextPos = scrollPosRef.current + AUTO_SCROLL_SPEED_PX_PER_SEC * dt
+          if (nextPos >= halfWidth) {
+            nextPos -= halfWidth
+          }
+          scrollPosRef.current = nextPos
+          rail.scrollLeft = nextPos
+
+          const sampleCard = primaryGroup.querySelector<HTMLElement>("[data-project-card]")
+          const stride = sampleCard ? sampleCard.offsetWidth + 24 : ESTIMATED_CARD_STRIDE_PX
+          const nextIdx =
+            Math.floor((nextPos + stride * 0.35) / Math.max(1, stride)) % filtered.length
+          if (nextIdx !== focusedIndexRef.current) {
+            focusedIndexRef.current = nextIdx
+            setFocusedIndex(nextIdx)
+          }
+        }
+      }
+
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(frameId)
+  }, [filtered.length, inspectProject, reduceMotion, repeatCount])
+
+  const syncScrollPosition = () => {
+    const rail = railRef.current
+    const primaryGroup = primaryGroupRef.current
+    if (!rail || reduceMotion || !primaryGroup) return
+    const halfWidth = primaryGroup.offsetWidth
+    if (halfWidth <= 0) return
+    if (rail.scrollLeft >= halfWidth) {
+      const wrapped = rail.scrollLeft - halfWidth
+      rail.scrollLeft = wrapped
+      scrollPosRef.current = wrapped
+    } else {
+      scrollPosRef.current = rail.scrollLeft
+    }
+  }
+
+  const handleCardHoverChange = (cardKey: string, hovering: boolean) => {
+    if (hovering) {
+      hoveredCardKeysRef.current.add(cardKey)
+    } else {
+      hoveredCardKeysRef.current.delete(cardKey)
+      syncScrollPosition()
+    }
+  }
+
+  const pauseBriefly = () => {
+    resumeAtRef.current = performance.now() + INTERACTION_RESUME_DELAY_MS
+  }
+
   const moveRail = (direction: "previous" | "next") => {
-    if (!railRef.current) return
-    const card = railRef.current.querySelector<HTMLElement>("[data-project-card]")
-    const distance = card ? card.offsetWidth + 24 : 320
-    railRef.current.scrollBy({
+    const rail = railRef.current
+    const primaryGroup = primaryGroupRef.current
+    if (!rail) return
+    const card = rail.querySelector<HTMLElement>("[data-project-card]")
+    const distance = card ? card.offsetWidth + 24 : ESTIMATED_CARD_STRIDE_PX
+    const halfWidth = primaryGroup?.offsetWidth ?? 0
+
+    if (!reduceMotion && halfWidth > 0) {
+      pauseBriefly()
+      let target = scrollPosRef.current + (direction === "next" ? distance : -distance)
+      if (target < 0) {
+        const jumped = scrollPosRef.current + halfWidth
+        rail.scrollLeft = jumped
+        scrollPosRef.current = jumped
+        target = jumped - distance
+      } else if (target >= halfWidth) {
+        const jumped = scrollPosRef.current - halfWidth
+        rail.scrollLeft = Math.max(0, jumped)
+        scrollPosRef.current = Math.max(0, jumped)
+        target = scrollPosRef.current + distance
+      }
+      scrollPosRef.current = target
+      rail.scrollTo({ left: target, behavior: "smooth" })
+      const nextIdx =
+        Math.floor((target + distance * 0.35) / Math.max(1, distance)) % filtered.length
+      focusedIndexRef.current = nextIdx
+      setFocusedIndex(nextIdx)
+      return
+    }
+
+    rail.scrollBy({
       left: direction === "next" ? distance : -distance,
       behavior: reduceMotion ? "auto" : "smooth",
     })
@@ -169,11 +338,10 @@ export function ProjectsPortfolio() {
                       onClick={() => {
                         setSelectedCategory(category)
                         setFocusedIndex(0)
+                        scrollPosRef.current = 0
+                        focusedIndexRef.current = 0
                         if (railRef.current) {
-                          railRef.current.scrollTo({
-                            left: 0,
-                            behavior: reduceMotion ? "auto" : "smooth",
-                          })
+                          railRef.current.scrollLeft = 0
                         }
                       }}
                       aria-pressed={active}
@@ -235,19 +403,131 @@ export function ProjectsPortfolio() {
 
           <div
             ref={railRef}
-            className="flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto overflow-y-visible px-3 pb-8 pt-4 scroll-px-3 [scrollbar-color:#C8D0DD_transparent] [scrollbar-width:thin]"
+            onFocusCapture={() => {
+              isFocusedRef.current = true
+            }}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                isFocusedRef.current = false
+                syncScrollPosition()
+              }
+            }}
+            onPointerDown={() => {
+              isPointerDownRef.current = true
+              pauseBriefly()
+            }}
+            onPointerUp={() => {
+              isPointerDownRef.current = false
+              syncScrollPosition()
+              pauseBriefly()
+            }}
+            onPointerCancel={() => {
+              isPointerDownRef.current = false
+              syncScrollPosition()
+              pauseBriefly()
+            }}
+            onTouchStart={() => {
+              isPointerDownRef.current = true
+              pauseBriefly()
+            }}
+            onTouchEnd={() => {
+              isPointerDownRef.current = false
+              syncScrollPosition()
+              pauseBriefly()
+            }}
+            onWheel={() => {
+              pauseBriefly()
+            }}
+            onScroll={() => {
+              if (
+                hoveredCardKeysRef.current.size > 0 ||
+                isPointerDownRef.current ||
+                performance.now() < resumeAtRef.current
+              ) {
+                syncScrollPosition()
+              }
+            }}
+            data-testid="projects-auto-rail"
+            className={`flex w-full items-stretch overflow-x-auto overflow-y-visible scroll-auto pb-8 pt-6 ${
+              reduceMotion
+                ? "snap-x snap-mandatory gap-6 px-3 scroll-px-3 [scrollbar-color:#C8D0DD_transparent] [scrollbar-width:thin]"
+                : "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            }`}
             aria-label="Client project showcase"
           >
-            {filtered.map((project, index) => (
-              <div key={project.slug} data-project-card className="shrink-0">
-                <PortraitProjectCard
-                  project={project}
-                  index={index}
-                  onInspect={setInspectProject}
-                  onFocusIndex={setFocusedIndex}
-                />
-              </div>
-            ))}
+            {reduceMotion ? (
+              filtered.map((project, index) => (
+                <div
+                  key={project.slug}
+                  data-project-card
+                  className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
+                >
+                  <PortraitProjectCard
+                    project={project}
+                    index={index}
+                    onInspect={setInspectProject}
+                    onFocusIndex={setFocusedIndex}
+                  />
+                </div>
+              ))
+            ) : (
+              <>
+                <div
+                  ref={primaryGroupRef}
+                  data-testid="projects-primary-group"
+                  className="flex shrink-0 items-stretch gap-6 pr-6"
+                >
+                  {cycleItems.map(
+                    ({ project, sourceIndex, cycleKey }) => (
+                      <div
+                        key={cycleKey}
+                        data-project-card
+                        className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
+                      >
+                        <PortraitProjectCard
+                          project={project}
+                          index={sourceIndex}
+                          onInspect={setInspectProject}
+                          onHoverChange={(hovering) => handleCardHoverChange(cycleKey, hovering)}
+                          onFocusIndex={() => {
+                            focusedIndexRef.current = sourceIndex
+                            setFocusedIndex(sourceIndex)
+                          }}
+                        />
+                      </div>
+                    )
+                  )}
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  data-testid="projects-clone-group"
+                  className="flex shrink-0 items-stretch gap-6 pr-6"
+                >
+                  {cycleItems.map(
+                    ({ project, sourceIndex, cycleKey }) => (
+                      <div
+                        key={`clone-${cycleKey}`}
+                        className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
+                      >
+                        <PortraitProjectCard
+                          project={project}
+                          index={sourceIndex}
+                          onInspect={setInspectProject}
+                          onHoverChange={(hovering) =>
+                            handleCardHoverChange(`clone-${cycleKey}`, hovering)
+                          }
+                          onFocusIndex={() => {
+                            focusedIndexRef.current = sourceIndex
+                            setFocusedIndex(sourceIndex)
+                          }}
+                        />
+                      </div>
+                    )
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           <div className="mt-2 flex items-center gap-3">

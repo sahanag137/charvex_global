@@ -7,16 +7,7 @@ import { brandAssets, homepageContent } from "@/lib/charvex-source"
 
 export function HeroStage() {
   return (
-    <section className="relative w-full min-h-[92svh] flex flex-col justify-between bg-[#F6F5F1] grid-blueprint overflow-hidden pt-28 sm:pt-32 lg:pt-36">
-      {/* Controlled Subtle Atmospheric Wash (static/subtle, non-distracting) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 58% at 74% 38%, rgba(37, 99, 235, 0.085) 0%, rgba(14, 165, 233, 0.03) 48%, transparent 72%)",
-        }}
-      />
+    <section className="relative w-full min-h-[92svh] flex flex-col justify-between bg-[var(--surface-primary)] grid-blueprint overflow-hidden pt-28 sm:pt-32 lg:pt-36">
 
       <div className="frame-full relative z-10 flex-1 flex items-center pb-14 lg:pb-20">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
@@ -91,7 +82,7 @@ export function HeroStage() {
             <div className="relative w-[360px] h-[360px] xl:w-[410px] xl:h-[410px] flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border border-[#D9DCE3]" />
               <div className="absolute inset-6 rounded-full border border-dashed border-[#2563EB]/30" />
-              <div className="absolute inset-14 rounded-full bg-white/80 border border-[#E4E4DF] shadow-[0_24px_64px_rgba(17,19,24,0.08)] backdrop-blur-md flex flex-col items-center justify-center p-8 text-center">
+              <div className="absolute inset-14 rounded-full bg-white border border-[#E4E4DF] shadow-[0_24px_64px_rgba(17,19,24,0.08)] flex flex-col items-center justify-center p-8 text-center">
                 <img
                   src={brandAssets.logoPath}
                   alt="Charvex Logo"
@@ -138,14 +129,14 @@ export function HeroStage() {
       </div>
 
       {/* Bottom Full-Width Disciplines Strip + Subtle Sweeping Border */}
-      <div className="relative z-10 w-full border-t border-[#E4E4DF] bg-white/75 backdrop-blur-sm">
+      <div className="relative z-10 w-full border-t border-[#E4E4DF] bg-white">
         <div className="frame-full py-4 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="font-mono-tech uppercase tracking-[0.14em] text-[#717786]">
             Web Development · ERP Systems · Machine Learning · UI/UX · AI &amp; Data Science · DevOps
           </div>
           <Link
             href="/journey"
-            className="font-mono-tech uppercase tracking-[0.12em] text-[#2563EB] hover:underline inline-flex items-center gap-1"
+            className="font-mono-tech uppercase tracking-[0.12em] text-[#2563EB] link-underline inline-flex items-center gap-1"
           >
             Our Visionary Journey <ArrowUpRight size={13} />
           </Link>

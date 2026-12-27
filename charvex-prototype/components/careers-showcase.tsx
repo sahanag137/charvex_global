@@ -120,7 +120,7 @@ export function CareersShowcase() {
       </section>
 
       {/* Careers & Internships Interactive Stage */}
-      <section id="internships" className="w-full bg-[#F6F5F1] py-20 sm:py-24 scroll-mt-24">
+      <section id="internships" className="w-full bg-[#F6F5F1] py-20 sm:py-24">
         <div className="frame-full">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
@@ -222,7 +222,7 @@ export function CareersShowcase() {
 
                   <div className="flex items-center justify-between pt-4 border-t border-[#E4E4DF]">
                     <span className="font-mono-tech text-[11px] text-[#717786]">
-                      Bengaluru / Virtual
+                      Bengaluru 
                     </span>
                     <button
                       type="button"

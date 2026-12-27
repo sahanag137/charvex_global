@@ -1,32 +1,44 @@
 import type { Metadata } from "next"
-import { careersContent } from "@/lib/charvex-source"
-import { Reveal } from "@/components/motion-primitives"
-import { CareersShowcase } from "@/components/careers-showcase"
+import { getCareerDepartments, getOpenCareers } from "@/lib/careers-data"
+import { buildBreadcrumbSchema, createPageMetadata } from "@/lib/seo"
+import { StructuredData } from "@/components/structured-data"
+import { CareersHero } from "@/components/careers/careers-hero"
+import { CareersCulture } from "@/components/careers/careers-culture"
+import { CareersJobBoard } from "@/components/careers/careers-job-board"
 import { FinalCtaBand } from "@/components/home-sections"
 
-export const metadata: Metadata = {
-  title: "Explore Careers - Charvex Global LLP",
-  description: careersContent.subtitle,
-}
+export const metadata: Metadata = createPageMetadata({
+  title: "Careers & Internships in Engineering, AI & Design",
+  description:
+    "Explore full-time opportunities and structured internship tracks at Charvex Global LLP in Bengaluru across Web Development, ERP Systems, Machine Learning, UI/UX Design, AI & Data Science, DevOps, and IoT.",
+  path: "/careers",
+  keywords: [
+    "Charvex Global LLP Careers",
+    "Data Scientist Jobs Bengaluru",
+    "Software Engineering Internships",
+    "AI and Machine Learning Internships",
+    "UI/UX Design Internship Bengaluru",
+  ],
+})
 
 export default function CareersPage() {
+  const openPositions = getOpenCareers()
+  const departments = getCareerDepartments()
+  const fullTimeCount = openPositions.filter((job) => job.employmentType === "full-time").length
+  const internshipCount = openPositions.filter((job) => job.employmentType === "internship").length
+
   return (
     <main className="w-full min-h-screen bg-[#F6F5F1]">
-      <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
-        <div className="frame-full">
-          <Reveal>
-            <div className="eyebrow-mono mb-4">Careers &amp; Talent Ecosystem</div>
-            <h1 className="display-hero text-[#111318] max-w-[16ch] mb-6">
-              {careersContent.heading}
-            </h1>
-            <p className="text-lg sm:text-xl text-[#525866] leading-relaxed max-w-2xl">
-              {careersContent.subtitle}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Careers", path: "/careers" },
+        ])}
+      />
 
-      <CareersShowcase />
+      <CareersHero fullTimeCount={fullTimeCount} internshipCount={internshipCount} />
+      <CareersCulture />
+      <CareersJobBoard positions={openPositions} departments={departments} />
       <FinalCtaBand />
     </main>
   )

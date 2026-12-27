@@ -120,7 +120,7 @@ export function AboutShowcase({ headingLead, headingEmphasis, stats }: AboutShow
       <motion.div
         ref={panelRef}
         style={reduceMotion ? undefined : { scale: panelScale, transformOrigin: "50% 0%" }}
-        className="relative overflow-hidden rounded-[28px] sm:rounded-[40px] bg-[#F4F4F3] px-4 sm:px-10 pt-12 sm:pt-20 pb-4 sm:pb-8"
+        className="relative overflow-hidden rounded-[28px] sm:rounded-[40px] bg-[var(--surface-primary)] px-4 sm:px-10 pt-12 sm:pt-20 pb-4 sm:pb-8"
       >
         <motion.h2
           style={reduceMotion ? undefined : { y: headingY, opacity: headingOpacity }}

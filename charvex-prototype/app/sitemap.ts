@@ -1,11 +1,13 @@
-
 import type { MetadataRoute } from "next"
+import { servicesList } from "@/lib/charvex-source"
+import { getOpenCareers } from "@/lib/careers-data"
+import { getSiteUrl } from "@/lib/seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://charvexglobal-charvex-prototype-silk.vercel.app"
+  const baseUrl = getSiteUrl()
   const lastModified = new Date()
 
-  return [
+  const coreRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
       lastModified,
@@ -16,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/about`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/services`,
@@ -34,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/journey`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.75,
     },
     {
       url: `${baseUrl}/careers`,
@@ -46,7 +48,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/contact`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.75,
     },
   ]
+
+  const serviceRoutes: MetadataRoute.Sitemap = servicesList.map((service) => ({
+    url: `${baseUrl}/services/${service.id}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }))
+
+  const careerRoutes: MetadataRoute.Sitemap = getOpenCareers().map((job) => ({
+    url: `${baseUrl}/careers/${job.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }))
+
+  return [...coreRoutes, ...serviceRoutes, ...careerRoutes]
 }

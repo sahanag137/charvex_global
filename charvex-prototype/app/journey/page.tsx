@@ -1,18 +1,32 @@
 import type { Metadata } from "next"
 import { Compass } from "lucide-react"
+import { buildBreadcrumbSchema, createPageMetadata } from "@/lib/seo"
+import { StructuredData } from "@/components/structured-data"
 import { Reveal } from "@/components/motion-primitives"
 import { JourneyShowcase } from "@/components/journey-showcase"
 import { FinalCtaBand } from "@/components/home-sections"
 
-export const metadata: Metadata = {
-  title: "Visionary Journey | Charvex Global LLP",
+export const metadata: Metadata = createPageMetadata({
+  title: "Visionary Journey & Company Milestones",
   description:
-    "Explore the milestones, partnerships and company history of Charvex Global LLP through its interactive timeline.",
-}
+    "Trace the milestones of Charvex Global LLP from our May 2025 founding and internship cohorts to educational and enterprise partnerships and LLP incorporation in March 2026.",
+  path: "/journey",
+  keywords: [
+    "Charvex Global LLP History",
+    "Charvex Visionary Journey",
+    "Bengaluru Technology Company Milestones",
+  ],
+})
 
 export default function JourneyPage() {
   return (
     <main className="w-full min-h-screen bg-[#F6F5F1]">
+      <StructuredData
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Visionary Journey", path: "/journey" },
+        ])}
+      />
       <section className="relative w-full overflow-hidden pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
         <div aria-hidden="true" className="pointer-events-none absolute right-[-5rem] top-20 h-72 w-72 rounded-full border border-[#2563EB]/10 sm:h-[28rem] sm:w-[28rem]" />
         <div className="frame-full relative">

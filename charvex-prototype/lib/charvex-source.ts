@@ -4,6 +4,11 @@
 // https://journey.charvexglobal.com/ with strict preservation.
 // ============================================================
 
+export interface ServiceFaqItem {
+  question: string
+  answer: string
+}
+
 export interface ServiceItem {
   id: string
   index: string
@@ -13,6 +18,12 @@ export interface ServiceItem {
   deliverables: string[]
   stack: string[]
   visualKind: "web" | "erp" | "ml" | "design" | "ai" | "devops"
+  seoTitle: string
+  seoDescription: string
+  keywords: string[]
+  overviewParagraphs: string[]
+  useCases: string[]
+  faqs: ServiceFaqItem[]
 }
 
 export interface ClientProject {
@@ -88,6 +99,7 @@ export const brandAssets = {
       "https://wa.me/919482350233?text=Hello%20Charvex%20Team!%20I%27m%20interested%20in%20learning%20more%20about%20your%20services.",
     whatsappDirect:
       "https://wa.me/916363485061?text=Hi%20Charvex%20Team,%20I%20would%20like%20to%20connect.",
+    youtube: "https://www.youtube.com/@CharvexGlobal",
   },
   documents: {
     companyProfilePdf: "https://www.charvexglobal.com/profile.pdf",
@@ -159,6 +171,37 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST APIs"],
     visualKind: "web",
+    seoTitle: "Website Development Company in Bangalore | Custom Web Applications",
+    seoDescription:
+      "Charvex Global LLP is a Bengaluru-based website development and custom software engineering partner delivering responsive Next.js, React, and TypeScript web applications built for performance and SEO.",
+    keywords: [
+      "Website Development Company in Bangalore",
+      "Custom Software Development",
+      "Responsive Web Applications",
+      "Next.js Web Development",
+      "IT Consulting Services",
+    ],
+    overviewParagraphs: [
+      "Based in Bengaluru, Karnataka, Charvex Global LLP designs and builds custom websites and full-stack web applications tailored to educational institutions, corporate enterprises, staffing firms, and growing businesses.",
+      "Every web platform we deliver prioritizes mobile-ready responsive layouts, semantic HTML structure, fast Core Web Vitals, and clean backend API integrations so your website works seamlessly across desktop, tablet, and mobile screens.",
+    ],
+    useCases: [
+      "Institutional portals with admissions, curriculum, and notice workflows",
+      "Corporate flagships engineered for search visibility and enquiry conversion",
+      "Custom TypeScript & Next.js web applications integrated with operational APIs",
+    ],
+    faqs: [
+      {
+        question: "What technologies does Charvex Global LLP use for web development?",
+        answer:
+          "We engineer web applications primarily with Next.js, React, TypeScript, Tailwind CSS, and structured REST APIs deployed on reliable modern cloud infrastructure.",
+      },
+      {
+        question: "Are websites built mobile-responsive and search-engine friendly?",
+        answer:
+          "Yes. Every build follows responsive design discipline across mobile, tablet, and desktop breakpoints alongside clean heading hierarchy, semantic markup, and fast page performance.",
+      },
+    ],
   },
   {
     id: "erp-systems",
@@ -174,6 +217,36 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["Next.js", "TypeScript", "Operational Workflows", "Cloud Systems"],
     visualKind: "erp",
+    seoTitle: "ERP Software Development | Custom Enterprise & Institutional Systems",
+    seoDescription:
+      "Streamline admissions, academics, records, and enterprise workflows with custom ERP software development from Charvex Global LLP in Bengaluru.",
+    keywords: [
+      "ERP Software Development",
+      "Custom Software Development",
+      "School Management System Software",
+      "Enterprise Resource Planning Bengaluru",
+    ],
+    overviewParagraphs: [
+      "Charvex Global LLP builds tailored ERP software systems that replace fragmented spreadsheets and manual coordination with unified operational dashboards.",
+      "From complete school management platforms such as HSLN to structured business workflow tools, our ERP architectures organize role-based access, scheduling, admissions, and core records inside an intuitive browser interface.",
+    ],
+    useCases: [
+      "Unified school and coaching institute management platforms",
+      "Centralized admissions, scheduling, and academic record administration",
+      "Custom business operations portals aligned to internal team hierarchies",
+    ],
+    faqs: [
+      {
+        question: "Can Charvex customize ERP software around existing institutional workflows?",
+        answer:
+          "Yes. Instead of forcing generic off-the-shelf software onto your team, we map admissions, academic, and administrative workflows directly into modular custom software.",
+      },
+      {
+        question: "Do your ERP portals work securely across multiple team roles?",
+        answer:
+          "Our systems implement role-based administrative boundaries and clean audit-ready operational views tailored to staff, faculty, and leadership teams.",
+      },
+    ],
   },
   {
     id: "machine-learning",
@@ -189,6 +262,36 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["Python", "ML Pipelines", "Predictive Modeling", "Automation"],
     visualKind: "ml",
+    seoTitle: "AI and Machine Learning Solutions | Predictive Modeling Services",
+    seoDescription:
+      "Turn operational datasets into automated predictions and decision support with AI and machine learning solutions from Charvex Global LLP in Bengaluru.",
+    keywords: [
+      "AI and Machine Learning Solutions",
+      "Machine Learning Services Bengaluru",
+      "Predictive Modeling Solutions",
+      "Data Analytics Services",
+    ],
+    overviewParagraphs: [
+      "Our Machine Learning practice helps organizations move beyond static reporting toward predictive intelligence embedded inside real software products.",
+      "Using structured Python pipelines, iterative validation, and practical deployment patterns, we build models that support classification, forecasting, and workflow optimization.",
+    ],
+    useCases: [
+      "Predictive forecasting and structured pattern analysis across historical datasets",
+      "Automated classification workflows connected to internal applications",
+      "Practical decision-support pipelines built for measurable operational efficiency",
+    ],
+    faqs: [
+      {
+        question: "How does Charvex approach practical machine learning implementation?",
+        answer:
+          "We start with clean dataset structuring and clear operational objectives, followed by iterative Python model training, evaluation, and integration into usable application workflows.",
+      },
+      {
+        question: "Can machine learning outputs be integrated into existing web platforms?",
+        answer:
+          "Yes. Model predictions and classifications can be surfaced through clean APIs directly inside custom web portals and dashboards.",
+      },
+    ],
   },
   {
     id: "ui-ux-design-and-branding",
@@ -204,6 +307,36 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["Design Systems", "UI Architecture", "Prototyping", "Visual Identity"],
     visualKind: "design",
+    seoTitle: "UI/UX Design Services & Logo Branding | Charvex Global LLP",
+    seoDescription:
+      "Elevate brand trust and user engagement with structured UI/UX design services, brand visual systems, and digital interface prototyping by Charvex Global LLP.",
+    keywords: [
+      "UI/UX Design Services",
+      "Logo Designing and Branding",
+      "Design Systems Architecture",
+      "Digital Brand Identity Bengaluru",
+    ],
+    overviewParagraphs: [
+      "Strong engineering deserves equally thoughtful design. Our UI/UX Design & Branding discipline unites visual brand consistency, clear information architecture, and accessible typography across every customer touchpoint.",
+      "Whether establishing visual clarity for a growing institution or refining brand positioning and interface systems for enterprise software, we design experiences that communicate credibility from the first screen.",
+    ],
+    useCases: [
+      "End-to-end UI/UX interface systems for web applications and responsive portals",
+      "Cohesive visual brand guidelines, typography hierarchies, and logo integration",
+      "Conversion-oriented website restructuring for improved enquiry clarity",
+    ],
+    faqs: [
+      {
+        question: "What is included in UI/UX Design & Branding at Charvex Global LLP?",
+        answer:
+          "We deliver information architecture, responsive interface design systems, accessible component hierarchies, interactive prototypes, and cohesive visual identity execution aligned to your brand.",
+      },
+      {
+        question: "Do you design interfaces that developers can implement accurately?",
+        answer:
+          "Yes. Because our design and engineering teams work together closely, every component token, responsive layout, and interaction state translates cleanly into production code.",
+      },
+    ],
   },
   {
     id: "ai-and-data-science",
@@ -219,6 +352,36 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["AI Solutions", "Advanced Analytics", "Data Platforms", "Python"],
     visualKind: "ai",
+    seoTitle: "Data Analytics Services & AI Solutions | Charvex Global LLP",
+    seoDescription:
+      "Unlock actionable insights, structured analytics dashboards, and applied AI assistants with Data Analytics and AI services from Charvex Global LLP.",
+    keywords: [
+      "Data Analytics Services",
+      "AI and Machine Learning Solutions",
+      "Applied AI Integration",
+      "Analytics Dashboards Bengaluru",
+    ],
+    overviewParagraphs: [
+      "Organizations collect growing volumes of operational and customer data yet often lack structured visibility into what matters most. Our AI & Data Science team transforms raw records into dependable analytics dashboards and practical AI assistance.",
+      "From intelligent support workflows—demonstrated by platforms like Charvex Helpdesk—to domain-specific data modeling, we build applied solutions focused on real team usability.",
+    ],
+    useCases: [
+      "Executive and operational analytics dashboards for clear decision visibility",
+      "AI-powered helpdesk assistants tailored to user support workflows",
+      "Structured data modeling and reporting pipelines for growing teams",
+    ],
+    faqs: [
+      {
+        question: "What kind of applied AI solutions does Charvex build?",
+        answer:
+          "We focus on practical AI workflows such as intelligent helpdesk assistants, structured reporting automation, and data modeling tailored to real business needs.",
+      },
+      {
+        question: "Can analytics dashboards be tailored to our organization's metrics?",
+        answer:
+          "Yes. Every dashboard and data pipeline is modeled around the specific operational KPIs, reporting cadences, and user roles your organization relies on.",
+      },
+    ],
   },
   {
     id: "automation-and-devops",
@@ -234,6 +397,36 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["CI/CD Pipelines", "Cloud Infrastructure", "Vercel", "Workflow Automation"],
     visualKind: "devops",
+    seoTitle: "IT Consulting Services, Automation & DevOps Engineering | Charvex Global LLP",
+    seoDescription:
+      "Accelerate software releases and infrastructure reliability with IT consulting, CI/CD automation, and cloud DevOps engineering from Charvex Global LLP.",
+    keywords: [
+      "IT Consulting Services",
+      "Automation and DevOps",
+      "CI/CD Pipeline Engineering",
+      "Cloud Infrastructure Bengaluru",
+    ],
+    overviewParagraphs: [
+      "Reliable digital products depend on disciplined release engineering behind the scenes. Through IT consulting, cloud architecture setup, and automated CI/CD workflows, we help teams ship updates cleanly and consistently.",
+      "From production environment configuration and Vercel release automation to removing repetitive manual operational steps, our Automation & DevOps practices strengthen both stability and delivery speed.",
+    ],
+    useCases: [
+      "Automated CI/CD pipelines for dependable production web and portal releases",
+      "Operational workflow automation to reduce repetitive manual intervention",
+      "Practical IT consulting on cloud hosting, build reliability, and release readiness",
+    ],
+    faqs: [
+      {
+        question: "How does DevOps automation improve software delivery?",
+        answer:
+          "Automated testing, build checks, and cloud release workflows catch integration issues early and allow teams to deploy reliable updates with predictable velocity.",
+      },
+      {
+        question: "Does Charvex provide IT consulting for teams modernizing existing platforms?",
+        answer:
+          "Yes. We advise growing organizations on software architecture, deployment pipelines, hosting environments, and maintainable engineering practices.",
+      },
+    ],
   },
 ]
 

@@ -99,7 +99,7 @@ function DirectionCard({ content, tag, Icon, Watermark, tone, delay }: Direction
       <motion.div
         aria-hidden="true"
         variants={barVariants}
-        className={`cx-draw absolute inset-x-0 top-0 h-1 origin-left bg-gradient-to-r ${t.bar}`}
+        className={`cx-draw absolute inset-x-0 top-0 h-1 origin-left bg-[#2563EB]`}
       />
       <Watermark
         aria-hidden="true"
@@ -147,7 +147,7 @@ export function VisionMission({ vision, mission }: VisionMissionProps) {
   return (
     <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
       <DirectionCard content={vision} tag="01 / Vision" Icon={Eye} Watermark={Eye} tone="light" delay={0} />
-      <DirectionCard content={mission} tag="02 / Mission" Icon={Target} Watermark={Target} tone="dark" delay={0.1} />
+      <DirectionCard content={mission} tag="02 / Mission" Icon={Target} Watermark={Target} tone="light" delay={0.1} />
     </div>
   )
 }

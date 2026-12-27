@@ -20,25 +20,25 @@ export function JourneyShowcase() {
   return (
     <section
       ref={timelineRef}
-      className="w-full bg-white py-16 sm:py-20 lg:py-24 border-b border-[#E4E4DF]"
+      className="w-full bg-[var(--surface-primary)] py-16 sm:py-20 lg:py-24 border-b border-[#E4E4DF]"
       aria-label="Charvex Global company timeline"
     >
       <div className="frame-full">
         {/* Interactive milestone navigator */}
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-[#0D1017] text-white p-6 sm:p-9 lg:p-11 mb-16 sm:mb-20">
-          <div aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full border border-sky-300/10" />
-          <div aria-hidden="true" className="absolute -right-10 -top-14 h-44 w-44 rounded-full border border-sky-300/10" />
+        <div className="relative overflow-hidden rounded-[1.75rem] bg-white border border-[#E4E4DF] text-[#111318] p-6 sm:p-9 lg:p-11 mb-16 sm:mb-20 shadow-[0_12px_34px_rgba(17,19,24,0.06)]">
+          <div aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full border border-[#2563EB]/10" />
+          <div aria-hidden="true" className="absolute -right-10 -top-14 h-44 w-44 rounded-full border border-[#111318]/8" />
 
           <div className="relative flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.15em] text-sky-300 mb-3">
+              <div className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#2563EB] mb-3">
                 Timeline / {String(selectedIdx + 1).padStart(2, "0")} of {String(visionaryJourneyMilestones.length).padStart(2, "0")}
               </div>
-              <p className="font-mono-tech text-xs text-white/55 mb-2">{activeMilestone.date}</p>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
+              <p className="font-mono-tech text-xs text-[#717786] mb-2">{activeMilestone.date}</p>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#111318] leading-tight">
                 {activeMilestone.title}
               </h2>
-              <p className="text-sm sm:text-base text-white/70 leading-relaxed mt-4 max-w-2xl">
+              <p className="text-sm sm:text-base text-[#525866] leading-relaxed mt-4 max-w-2xl">
                 {activeMilestone.description}
               </p>
               {activeMilestone.linkUrl && (
@@ -46,7 +46,7 @@ export function JourneyShowcase() {
                   href={activeMilestone.linkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-sky-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-[#2563EB] hover:text-[#111318] transition-colors"
                 >
                   {activeMilestone.linkLabel}
                   <ExternalLink size={14} />
@@ -60,7 +60,7 @@ export function JourneyShowcase() {
                 onClick={() => setSelectedIdx((current) => Math.max(0, current - 1))}
                 disabled={selectedIdx === 0}
                 aria-label="Previous milestone"
-                className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-sky-300 hover:text-sky-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="w-11 h-11 rounded-full border border-[#E4E4DF] bg-white flex items-center justify-center text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
               >
                 <ArrowLeft size={17} />
               </button>
@@ -69,21 +69,21 @@ export function JourneyShowcase() {
                 onClick={() => setSelectedIdx((current) => Math.min(visionaryJourneyMilestones.length - 1, current + 1))}
                 disabled={selectedIdx === visionaryJourneyMilestones.length - 1}
                 aria-label="Next milestone"
-                className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-sky-300 hover:text-sky-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="w-11 h-11 rounded-full border border-[#E4E4DF] bg-white flex items-center justify-center text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
               >
                 <ArrowRight size={17} />
               </button>
             </div>
           </div>
 
-          <div className="relative mt-8 h-[3px] rounded-full bg-white/15 overflow-hidden">
+          <div className="relative mt-8 h-[3px] rounded-full bg-[#E4E4DF] overflow-hidden">
             <motion.div
-              className="absolute inset-y-0 left-0 bg-sky-300"
+              className="absolute inset-y-0 left-0 bg-[#2563EB]"
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
-          <div className="mt-3 flex items-center justify-between gap-4 font-mono-tech text-[10px] uppercase tracking-wider text-white/45">
+          <div className="mt-3 flex items-center justify-between gap-4 font-mono-tech text-[10px] uppercase tracking-wider text-[#717786]">
             <span>Company timeline</span>
             <span>{Math.round(progressPct)}% explored</span>
           </div>
@@ -147,18 +147,18 @@ export function JourneyShowcase() {
                         aria-pressed={selected}
                         className={`group w-full text-left lg:text-inherit rounded-2xl border p-5 sm:p-7 transition-all duration-300 ${
                           selected
-                            ? "bg-[#EEF3FB] border-[#2563EB]/60 shadow-[0_16px_40px_rgba(37,99,235,0.08)]"
-                            : "bg-[#F8F8F5] border-[#E4E4DF] hover:border-[#A9BDEB] hover:bg-white"
+                            ? "border-[#2563EB] bg-[#EEF3FB] shadow-[0_16px_40px_rgba(37,99,235,0.1)]"
+                            : "border-[#E4E4DF] bg-white hover:border-[#2563EB]/45"
                         }`}
                       >
-                        <span className={`font-mono-tech text-[10px] uppercase tracking-[0.14em] ${selected ? "text-[#2563EB]" : "text-[#8A909B]"}`}>
+                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#717786]">
                           Milestone {milestone.index}
                         </span>
                         <span className={`mt-2 flex items-center gap-2 font-mono-tech text-xs text-[#2563EB] ${leftSide ? "lg:justify-end" : ""}`}>
                           <CalendarDays size={13} />
                           {milestone.date}
                         </span>
-                        <h3 className="font-display font-bold text-xl sm:text-2xl text-[#111318] leading-snug mt-3 group-hover:text-[#2563EB] transition-colors">
+                        <h3 className="font-display font-bold text-xl sm:text-2xl text-[#111318] leading-snug mt-3">
                           {milestone.title}
                         </h3>
                         <p className="text-sm sm:text-[0.94rem] text-[#525866] leading-relaxed mt-3">
@@ -189,9 +189,11 @@ export function JourneyShowcase() {
         </div>
 
         {/* Official certificate remains accessible; the old Journey website is not linked. */}
-        <div className="mt-16 sm:mt-20 rounded-2xl border border-[#E4E4DF] bg-[#F6F5F1] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="mt-16 sm:mt-20 rounded-2xl border border-[#E4E4DF] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[0_12px_30px_rgba(17,19,24,0.05)]">
           <div>
-            <div className="eyebrow-mono mb-2">Official company record</div>
+            <div className="font-mono-tech text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[#2563EB] mb-2">
+              Official company record
+            </div>
             <h3 className="font-display font-bold text-xl text-[#111318]">Incorporation certificate</h3>
             <p className="text-sm text-[#525866] mt-1">Access the official company document.</p>
           </div>
