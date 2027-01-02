@@ -41,7 +41,7 @@ export const careerPositions: CareerPosition[] = [
     summary:
       "Design predictive models, analytics workflows, and applied AI solutions that turn operational data into practical business outcomes.",
     overview:
-      "Join the AI & Data Science team at Charvex Global LLP in Bengaluru. You will work alongside engineers and product leads to transform structured datasets into reliable predictive pipelines, analytical dashboards, and applied AI capabilities integrated into client platforms.",
+      "Join the AI & Data Science team at Charvex Global in Bengaluru. You will work alongside engineers and product leads to transform structured datasets into reliable predictive pipelines, analytical dashboards, and applied AI capabilities integrated into client platforms.",
     responsibilities: [
       "Clean, explore, and structure business and institutional datasets for modeling and reporting.",
       "Design, train, evaluate, and iterate on machine learning models using Python-based workflows.",
@@ -84,7 +84,7 @@ export const careerPositions: CareerPosition[] = [
     summary:
       "Contribute to responsive websites and modern full-stack web applications built with Next.js, React, TypeScript, and Tailwind CSS.",
     overview:
-      "Work hands-on with our web engineering team to build fast, responsive, and accessible web platforms for client organizations and Charvex Global LLP initiatives.",
+      "Work hands-on with our web engineering team to build fast, responsive, and accessible web platforms for client organizations and Charvex Global initiatives.",
     responsibilities: [
       "Build reusable frontend components and responsive page layouts using React, Next.js, and TypeScript.",
       "Integrate structured REST APIs and maintain clean form and navigation states.",

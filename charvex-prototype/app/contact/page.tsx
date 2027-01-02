@@ -8,10 +8,10 @@ import { ContactShowcase } from "@/components/contact-showcase"
 export const metadata: Metadata = createPageMetadata({
   title: "Contact Us — Start Your Web, ERP or AI Project in Bengaluru",
   description:
-    "Connect with Charvex Global LLP in Yeshwanthpur, Bengaluru for custom software development, web applications, ERP systems, UI/UX design, data analytics, or IT consulting.",
+    "Connect with Charvex Global in Yeshwanthpur, Bengaluru for custom software development, web applications, ERP systems, UI/UX design, data analytics, or IT consulting.",
   path: "/contact",
   keywords: [
-    "Contact Charvex Global LLP",
+    "Contact Charvex Global",
     "IT Consulting Services Bengaluru",
     "Website Development Company in Bangalore",
     "Custom Software Consultation",
@@ -30,7 +30,7 @@ export default function ContactPage() {
       <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
         <div className="frame-full">
           <Reveal>
-            <div className="eyebrow-mono mb-4">Contact Charvex Global LLP</div>
+            <div className="eyebrow-mono mb-4">Contact Charvex Global</div>
             <h1 className="display-hero text-[#111318] max-w-[14ch] mb-6">
               Get In Touch
             </h1>

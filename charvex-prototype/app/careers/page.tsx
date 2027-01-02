@@ -10,10 +10,10 @@ import { FinalCtaBand } from "@/components/home-sections"
 export const metadata: Metadata = createPageMetadata({
   title: "Careers & Internships in Engineering, AI & Design",
   description:
-    "Explore full-time opportunities and structured internship tracks at Charvex Global LLP in Bengaluru across Web Development, ERP Systems, Machine Learning, UI/UX Design, AI & Data Science, DevOps, and IoT.",
+    "Explore full-time opportunities and structured internship tracks at Charvex Global in Bengaluru across Web Development, ERP Systems, Machine Learning, UI/UX Design, AI & Data Science, DevOps, and IoT.",
   path: "/careers",
   keywords: [
-    "Charvex Global LLP Careers",
+    "Charvex Global Careers",
     "Data Scientist Jobs Bengaluru",
     "Software Engineering Internships",
     "AI and Machine Learning Internships",

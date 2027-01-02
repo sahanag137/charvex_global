@@ -9,10 +9,10 @@ import { FinalCtaBand } from "@/components/home-sections"
 export const metadata: Metadata = createPageMetadata({
   title: "Visionary Journey & Company Milestones",
   description:
-    "Trace the milestones of Charvex Global LLP from our May 2025 founding and internship cohorts to educational and enterprise partnerships and LLP incorporation in March 2026.",
+    "Trace the milestones of Charvex Global from our May 2025 founding and internship cohorts to educational and enterprise partnerships and formal incorporation in March 2026.",
   path: "/journey",
   keywords: [
-    "Charvex Global LLP History",
+    "Charvex Global History",
     "Charvex Visionary Journey",
     "Bengaluru Technology Company Milestones",
   ],

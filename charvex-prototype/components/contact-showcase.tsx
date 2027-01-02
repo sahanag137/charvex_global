@@ -67,7 +67,7 @@ export function ContactShowcase() {
       setState("success")
       reset()
     } catch {
-      setErrorMsg("Network error. Please email info@charvexglobal.com directly.")
+      setErrorMsg(`Network error. Please email ${brandAssets.emails.info} directly.`)
       setState("error")
     }
   }
@@ -191,7 +191,7 @@ export function ContactShowcase() {
                   Enquiry Sent
                 </h2>
                 <p className="text-sm sm:text-base text-[#525866] max-w-md mx-auto">
-                  Thank you for contacting Charvex Global LLP. Our team will get back to you promptly.
+                  Thank you for contacting Charvex Global. Our team will get back to you promptly.
                 </p>
                 {referenceId && (
                   <div className="inline-block px-3 py-1 rounded-full bg-white border border-[#E4E4DF] font-mono-tech text-xs text-[#2563EB]">

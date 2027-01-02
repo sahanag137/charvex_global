@@ -42,8 +42,8 @@ export function FloatingActions() {
       {/* Direct Email */}
       <a
         href={`mailto:${brandAssets.emails.info}`}
-        title="Email info@charvexglobal.com"
-        aria-label="Email info@charvexglobal.com"
+        title={`Email ${brandAssets.emails.info}`}
+        aria-label={`Email ${brandAssets.emails.info}`}
         className="group flex items-center gap-2 rounded-full bg-[#111318] text-white p-3 sm:px-3.5 sm:py-2.5 shadow-lg hover:bg-[#2563EB] transition-all border border-white/15"
       >
         <Mail size={18} />

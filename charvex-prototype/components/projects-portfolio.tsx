@@ -1,9 +1,9 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Layers, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ExternalLink, Layers, X } from "lucide-react"
 import {
   charvexPlatforms,
   clientProjects,
@@ -37,10 +37,7 @@ function PlatformCard({
   const cardInner = (
     <>
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="font-mono-tech text-xs font-medium text-[#2563EB]">
-            {platform.index}
-          </span>
+        <div className="flex items-center justify-end">
           <ArrowUpRight
             size={16}
             className="text-[#717786] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]"
@@ -86,15 +83,16 @@ function PlatformCard({
   )
 
   const className =
-    "group flex h-full flex-col justify-between gap-6 rounded-2xl border border-[#E4E4DF] bg-white p-6 shadow-[0_1px_2px_rgba(17,19,24,0.04),0_14px_34px_-18px_rgba(17,19,24,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2563EB]/55 hover:shadow-[0_2px_4px_rgba(17,19,24,0.04),0_22px_44px_-18px_rgba(37,99,235,0.2)]"
+    "group relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-[#E4E4DF] bg-white p-6 shadow-[0_1px_2px_rgba(17,19,24,0.04),0_14px_34px_-18px_rgba(17,19,24,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2563EB]/55 hover:shadow-[0_2px_4px_rgba(17,19,24,0.04),0_24px_48px_-18px_rgba(37,99,235,0.22)]"
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 26, rotateX: 5 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: false, amount: "some" }}
-      whileHover={reduceMotion ? undefined : { y: -5 }}
-      transition={{ duration: 0.52, delay: index * 0.08, ease: EASE }}
+      whileHover={reduceMotion ? undefined : { y: -6, rotateX: 1.5, scale: 1.01 }}
+      transition={{ duration: 0.56, delay: index * 0.08, ease: EASE }}
+      style={reduceMotion ? undefined : { transformPerspective: 1100 }}
       className="cx-reveal h-full"
     >
       {platform.external ? (
@@ -121,9 +119,7 @@ const INTERACTION_RESUME_DELAY_MS = 1400
 
 export function ProjectsPortfolio() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All")
-  const [focusedIndex, setFocusedIndex] = useState(0)
   const [inspectProject, setInspectProject] = useState<ClientProject | null>(null)
-  const [repeatCount, setRepeatCount] = useState(2)
   const railRef = useRef<HTMLDivElement>(null)
   const primaryGroupRef = useRef<HTMLDivElement>(null)
   const scrollPosRef = useRef(0)
@@ -131,8 +127,15 @@ export function ProjectsPortfolio() {
   const isFocusedRef = useRef(false)
   const isPointerDownRef = useRef(false)
   const resumeAtRef = useRef(0)
-  const focusedIndexRef = useRef(0)
   const reduceMotion = !!useReducedMotion()
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: clientProjects.length }
+    for (const project of clientProjects) {
+      counts[project.category] = (counts[project.category] ?? 0) + 1
+    }
+    return counts
+  }, [])
 
   const filtered = useMemo(
     () =>
@@ -142,53 +145,20 @@ export function ProjectsPortfolio() {
     [selectedCategory]
   )
 
-  const cycleItems = useMemo(() => {
-    const items: Array<{ project: ClientProject; sourceIndex: number; cycleKey: string }> = []
-    if (filtered.length === 0) return items
-    const copies = reduceMotion ? 1 : repeatCount
-    for (let copy = 0; copy < copies; copy++) {
-      for (let i = 0; i < filtered.length; i++) {
-        items.push({
-          project: filtered[i],
-          sourceIndex: i,
-          cycleKey: `${filtered[i].slug}-c${copy}`,
-        })
-      }
-    }
-    return items
-  }, [filtered, repeatCount, reduceMotion])
-
-  // Dynamically determine how many visual repetitions fill the rail cleanly for any project count (1, 3, 6, 9...)
-  const measureRepeatCount = useCallback(() => {
-    if (reduceMotion || !railRef.current || filtered.length === 0) {
-      setRepeatCount(1)
-      return
-    }
-    const viewportWidth = railRef.current.clientWidth || window.innerWidth
-    const sampleCard = railRef.current.querySelector<HTMLElement>("[data-project-card]")
-    const cardWidth = sampleCard ? sampleCard.offsetWidth : 340
-    const cardStride = Math.max(1, cardWidth + 24)
-    const baseGroupWidth = filtered.length * cardStride
-    const needed = Math.max(1, Math.ceil((viewportWidth + cardStride) / baseGroupWidth))
-    setRepeatCount((prev) => (prev === needed ? prev : needed))
-  }, [filtered.length, reduceMotion])
-
-  useEffect(() => {
-    measureRepeatCount()
-    if (!railRef.current || typeof ResizeObserver === "undefined") return
-    const observer = new ResizeObserver(() => measureRepeatCount())
-    observer.observe(railRef.current)
-    return () => observer.disconnect()
-  }, [measureRepeatCount])
+  // Marquee runs in "All" (9 unique projects) and "Education" (5 unique projects). Other filtered views show exact unique matches.
+  const isMarqueeMode =
+    !reduceMotion && (selectedCategory === "All" || selectedCategory === "Education")
 
   useEffect(() => {
     scrollPosRef.current = 0
-    focusedIndexRef.current = 0
     hoveredCardKeysRef.current.clear()
+    isFocusedRef.current = false
+    isPointerDownRef.current = false
+    resumeAtRef.current = 0
     if (railRef.current) {
       railRef.current.scrollLeft = 0
     }
-  }, [selectedCategory, filtered.length])
+  }, [selectedCategory])
 
   useEffect(() => {
     if (!inspectProject) return
@@ -199,9 +169,9 @@ export function ProjectsPortfolio() {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [inspectProject])
 
-  // Continuous seamless automatic horizontal scrolling with constant px/s speed
+  // Continuous seamless automatic horizontal scrolling with constant px/s speed ("All" mode only)
   useEffect(() => {
-    if (reduceMotion || filtered.length === 0) return
+    if (!isMarqueeMode || filtered.length === 0) return
 
     let frameId = 0
     let lastTime = performance.now()
@@ -231,15 +201,6 @@ export function ProjectsPortfolio() {
           }
           scrollPosRef.current = nextPos
           rail.scrollLeft = nextPos
-
-          const sampleCard = primaryGroup.querySelector<HTMLElement>("[data-project-card]")
-          const stride = sampleCard ? sampleCard.offsetWidth + 24 : ESTIMATED_CARD_STRIDE_PX
-          const nextIdx =
-            Math.floor((nextPos + stride * 0.35) / Math.max(1, stride)) % filtered.length
-          if (nextIdx !== focusedIndexRef.current) {
-            focusedIndexRef.current = nextIdx
-            setFocusedIndex(nextIdx)
-          }
         }
       }
 
@@ -248,12 +209,12 @@ export function ProjectsPortfolio() {
 
     frameId = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(frameId)
-  }, [filtered.length, inspectProject, reduceMotion, repeatCount])
+  }, [filtered.length, inspectProject, isMarqueeMode])
 
   const syncScrollPosition = () => {
     const rail = railRef.current
     const primaryGroup = primaryGroupRef.current
-    if (!rail || reduceMotion || !primaryGroup) return
+    if (!rail || !isMarqueeMode || !primaryGroup) return
     const halfWidth = primaryGroup.offsetWidth
     if (halfWidth <= 0) return
     if (rail.scrollLeft >= halfWidth) {
@@ -281,12 +242,12 @@ export function ProjectsPortfolio() {
   const moveRail = (direction: "previous" | "next") => {
     const rail = railRef.current
     const primaryGroup = primaryGroupRef.current
-    if (!rail) return
+    if (!rail || !isMarqueeMode) return
     const card = rail.querySelector<HTMLElement>("[data-project-card]")
     const distance = card ? card.offsetWidth + 24 : ESTIMATED_CARD_STRIDE_PX
     const halfWidth = primaryGroup?.offsetWidth ?? 0
 
-    if (!reduceMotion && halfWidth > 0) {
+    if (halfWidth > 0) {
       pauseBriefly()
       let target = scrollPosRef.current + (direction === "next" ? distance : -distance)
       if (target < 0) {
@@ -302,10 +263,6 @@ export function ProjectsPortfolio() {
       }
       scrollPosRef.current = target
       rail.scrollTo({ left: target, behavior: "smooth" })
-      const nextIdx =
-        Math.floor((target + distance * 0.35) / Math.max(1, distance)) % filtered.length
-      focusedIndexRef.current = nextIdx
-      setFocusedIndex(nextIdx)
       return
     }
 
@@ -327,25 +284,25 @@ export function ProjectsPortfolio() {
             className="cx-reveal mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#E4E4DF] pb-7"
           >
             <div className="space-y-4">
-              <div className="eyebrow-mono">Client work / 01—09</div>
+              <div className="eyebrow-mono">Client work</div>
               <div className="flex max-w-4xl flex-wrap gap-2">
                 {categories.map((category) => {
                   const active = selectedCategory === category
+                  const count = categoryCounts[category] ?? 0
                   return (
                     <button
                       key={category}
                       type="button"
                       onClick={() => {
                         setSelectedCategory(category)
-                        setFocusedIndex(0)
                         scrollPosRef.current = 0
-                        focusedIndexRef.current = 0
+                        hoveredCardKeysRef.current.clear()
                         if (railRef.current) {
                           railRef.current.scrollLeft = 0
                         }
                       }}
                       aria-pressed={active}
-                      className="relative rounded-full border border-[#E4E4DF] bg-[#F6F5F1] px-3.5 py-2 text-xs font-semibold transition-colors duration-200 hover:border-[#2563EB]/45"
+                      className="relative inline-flex items-center gap-1.5 rounded-full border border-[#E4E4DF] bg-[#F6F5F1] px-3.5 py-2 text-xs font-semibold transition-colors duration-200 hover:border-[#2563EB]/45"
                       style={{ color: active ? "#FFFFFF" : "#111318" }}
                     >
                       {active && (
@@ -356,36 +313,40 @@ export function ProjectsPortfolio() {
                         />
                       )}
                       <span className="relative z-10">{category}</span>
+                      <span
+                        className="relative z-10 font-mono-tech text-[10px]"
+                        style={{ color: active ? "rgba(255,255,255,0.72)" : "#717786" }}
+                      >
+                        {count}
+                      </span>
                     </button>
                   )
                 })}
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="whitespace-nowrap font-mono-tech text-xs text-[#2563EB]">
-                {String(Math.min(focusedIndex + 1, filtered.length)).padStart(2, "0")} /{" "}
-                {String(filtered.length).padStart(2, "0")}
-              </span>
-              <motion.button
-                type="button"
-                whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                onClick={() => moveRail("previous")}
-                aria-label="Scroll projects left"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE0E8] text-[#111318] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB]"
-              >
-                <ArrowLeft size={16} />
-              </motion.button>
-              <motion.button
-                type="button"
-                whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                onClick={() => moveRail("next")}
-                aria-label="Scroll projects right"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE0E8] text-[#111318] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB]"
-              >
-                <ArrowRight size={16} />
-              </motion.button>
-            </div>
+            {isMarqueeMode && (
+              <div className="flex items-center gap-3">
+                <motion.button
+                  type="button"
+                  whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                  onClick={() => moveRail("previous")}
+                  aria-label="Scroll projects left"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE0E8] text-[#111318] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB]"
+                >
+                  <ArrowLeft size={16} />
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+                  onClick={() => moveRail("next")}
+                  aria-label="Scroll projects right"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE0E8] text-[#111318] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB]"
+                >
+                  <ArrowRight size={16} />
+                </motion.button>
+              </div>
+            )}
           </motion.div>
 
           <motion.div
@@ -395,140 +356,148 @@ export function ProjectsPortfolio() {
             transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
             className="cx-reveal mb-5 flex items-center justify-between gap-4"
           >
-            <p className="text-sm text-[#717786]">Selected client deployments</p>
-            <p className="hidden font-mono-tech text-[10px] uppercase tracking-wider text-[#9AA0AA] sm:block">
-              Swipe or scroll to explore
+            <p className="text-sm text-[#717786]">
+              {selectedCategory === "All"
+                ? "Selected client deployments"
+                : `Showing ${filtered.length} ${filtered.length === 1 ? "project" : "projects"} in ${selectedCategory}`}
             </p>
+            {isMarqueeMode ? (
+              <p className="hidden font-mono-tech text-[10px] uppercase tracking-wider text-[#9AA0AA] sm:block">
+                Hover a card to pause · Swipe to explore
+              </p>
+            ) : (
+              selectedCategory !== "All" && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("All")}
+                  className="font-mono-tech text-[11px] uppercase tracking-wider text-[#2563EB] hover:underline"
+                >
+                  View all projects
+                </button>
+              )
+            )}
           </motion.div>
 
-          <div
-            ref={railRef}
-            onFocusCapture={() => {
-              isFocusedRef.current = true
-            }}
-            onBlurCapture={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                isFocusedRef.current = false
+          {isMarqueeMode ? (
+            <div
+              ref={railRef}
+              onFocusCapture={() => {
+                isFocusedRef.current = true
+              }}
+              onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  isFocusedRef.current = false
+                  syncScrollPosition()
+                }
+              }}
+              onPointerDown={() => {
+                isPointerDownRef.current = true
+                pauseBriefly()
+              }}
+              onPointerUp={() => {
+                isPointerDownRef.current = false
                 syncScrollPosition()
-              }
-            }}
-            onPointerDown={() => {
-              isPointerDownRef.current = true
-              pauseBriefly()
-            }}
-            onPointerUp={() => {
-              isPointerDownRef.current = false
-              syncScrollPosition()
-              pauseBriefly()
-            }}
-            onPointerCancel={() => {
-              isPointerDownRef.current = false
-              syncScrollPosition()
-              pauseBriefly()
-            }}
-            onTouchStart={() => {
-              isPointerDownRef.current = true
-              pauseBriefly()
-            }}
-            onTouchEnd={() => {
-              isPointerDownRef.current = false
-              syncScrollPosition()
-              pauseBriefly()
-            }}
-            onWheel={() => {
-              pauseBriefly()
-            }}
-            onScroll={() => {
-              if (
-                hoveredCardKeysRef.current.size > 0 ||
-                isPointerDownRef.current ||
-                performance.now() < resumeAtRef.current
-              ) {
+                pauseBriefly()
+              }}
+              onPointerCancel={() => {
+                isPointerDownRef.current = false
                 syncScrollPosition()
-              }
-            }}
-            data-testid="projects-auto-rail"
-            className={`flex w-full items-stretch overflow-x-auto overflow-y-visible scroll-auto pb-8 pt-6 ${
-              reduceMotion
-                ? "snap-x snap-mandatory gap-6 px-3 scroll-px-3 [scrollbar-color:#C8D0DD_transparent] [scrollbar-width:thin]"
-                : "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            }`}
-            aria-label="Client project showcase"
-          >
-            {reduceMotion ? (
-              filtered.map((project, index) => (
-                <div
-                  key={project.slug}
-                  data-project-card
-                  className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
-                >
-                  <PortraitProjectCard
-                    project={project}
-                    index={index}
-                    onInspect={setInspectProject}
-                    onFocusIndex={setFocusedIndex}
-                  />
-                </div>
-              ))
-            ) : (
-              <>
-                <div
-                  ref={primaryGroupRef}
-                  data-testid="projects-primary-group"
-                  className="flex shrink-0 items-stretch gap-6 pr-6"
-                >
-                  {cycleItems.map(
-                    ({ project, sourceIndex, cycleKey }) => (
-                      <div
-                        key={cycleKey}
-                        data-project-card
-                        className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
-                      >
-                        <PortraitProjectCard
-                          project={project}
-                          index={sourceIndex}
-                          onInspect={setInspectProject}
-                          onHoverChange={(hovering) => handleCardHoverChange(cycleKey, hovering)}
-                          onFocusIndex={() => {
-                            focusedIndexRef.current = sourceIndex
-                            setFocusedIndex(sourceIndex)
-                          }}
-                        />
-                      </div>
-                    )
-                  )}
-                </div>
+                pauseBriefly()
+              }}
+              onTouchStart={() => {
+                isPointerDownRef.current = true
+                pauseBriefly()
+              }}
+              onTouchEnd={() => {
+                isPointerDownRef.current = false
+                syncScrollPosition()
+                pauseBriefly()
+              }}
+              onWheel={() => {
+                pauseBriefly()
+              }}
+              onScroll={() => {
+                if (
+                  hoveredCardKeysRef.current.size > 0 ||
+                  isPointerDownRef.current ||
+                  performance.now() < resumeAtRef.current
+                ) {
+                  syncScrollPosition()
+                }
+              }}
+              data-testid="projects-auto-rail"
+              style={{ perspective: "1400px" }}
+              className="flex w-full items-stretch overflow-x-auto overflow-y-visible scroll-auto pb-8 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              aria-label="Client project showcase"
+            >
+              <div
+                ref={primaryGroupRef}
+                data-testid="projects-primary-group"
+                className="flex shrink-0 items-stretch gap-6 pr-6"
+              >
+                {filtered.map((project, sourceIndex) => (
+                  <div
+                    key={project.slug}
+                    data-project-card
+                    className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
+                  >
+                    <PortraitProjectCard
+                      project={project}
+                      index={sourceIndex}
+                      onInspect={setInspectProject}
+                      onHoverChange={(hovering) => handleCardHoverChange(project.slug, hovering)}
+                    />
+                  </div>
+                ))}
+              </div>
 
-                <div
-                  aria-hidden="true"
-                  data-testid="projects-clone-group"
-                  className="flex shrink-0 items-stretch gap-6 pr-6"
-                >
-                  {cycleItems.map(
-                    ({ project, sourceIndex, cycleKey }) => (
-                      <div
-                        key={`clone-${cycleKey}`}
-                        className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
-                      >
-                        <PortraitProjectCard
-                          project={project}
-                          index={sourceIndex}
-                          onInspect={setInspectProject}
-                          onHoverChange={(hovering) =>
-                            handleCardHoverChange(`clone-${cycleKey}`, hovering)
-                          }
-                          onFocusIndex={() => {
-                            focusedIndexRef.current = sourceIndex
-                            setFocusedIndex(sourceIndex)
-                          }}
-                        />
-                      </div>
-                    )
-                  )}
-                </div>
-              </>
-            )}
-          </div>
+              <div
+                aria-hidden="true"
+                inert={true}
+                data-testid="projects-clone-group"
+                className="flex shrink-0 items-stretch gap-6 pr-6"
+              >
+                {filtered.map((project, sourceIndex) => (
+                  <div
+                    key={`clone-${project.slug}`}
+                    className="w-[290px] shrink-0 sm:w-[320px] lg:w-[340px]"
+                  >
+                    <PortraitProjectCard
+                      project={project}
+                      index={sourceIndex}
+                      onInspect={setInspectProject}
+                      onHoverChange={(hovering) =>
+                        handleCardHoverChange(`clone-${project.slug}`, hovering)
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedCategory}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.32, ease: EASE }}
+                data-testid="projects-filtered-grid"
+                style={{ perspective: "1400px" }}
+                className="grid grid-cols-1 gap-8 pb-8 pt-4 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {filtered.map((project, index) => (
+                  <div key={project.slug} data-project-card className="w-full max-w-[380px] mx-auto sm:mx-0">
+                    <PortraitProjectCard
+                      project={project}
+                      index={index}
+                      onInspect={setInspectProject}
+                    />
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          )}
 
           <div className="mt-2 flex items-center gap-3">
             <ScrollRule origin="right" className="flex-1" />
@@ -595,17 +564,20 @@ export function ProjectsPortfolio() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-preview-title"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.28, ease: EASE }}
+              initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.96, rotateX: 4 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: 14, scale: 0.97 }}
+              transition={{ duration: 0.34, ease: EASE }}
+              style={reduceMotion ? undefined : { transformPerspective: 1200 }}
               onClick={(event) => event.stopPropagation()}
-              className="max-h-[90vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-2xl border border-[#E4E4DF] bg-white p-6 shadow-2xl sm:p-8"
+              className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#E4E4DF] bg-white p-6 shadow-[0_32px_80px_rgba(17,19,24,0.28)] sm:p-8"
             >
-              <div className="flex items-start justify-between gap-4">
+              {/* Modal Header */}
+              <div className="flex items-start justify-between gap-4 border-b border-[#E4E4DF] pb-4 mb-6">
                 <div>
-                  <div className="eyebrow-mono mb-1">
-                    {inspectProject.index} · {inspectProject.category}
+                  <div className="mb-1 flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                    <span className="eyebrow-mono">{inspectProject.category}</span>
                   </div>
                   <h3
                     id="project-preview-title"
@@ -624,32 +596,97 @@ export function ProjectsPortfolio() {
                 </button>
               </div>
 
-              <ProjectPreviewFrame project={inspectProject} />
+              {/* Balanced Two-Column Composition: Compact Screenshot + Project Narrative */}
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-5 space-y-4">
+                  <motion.div
+                    initial={reduceMotion ? false : { opacity: 0.85, y: 8, rotateY: -4 }}
+                    animate={{ opacity: 1, y: 0, rotateY: 0 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    style={reduceMotion ? undefined : { transformPerspective: 1000 }}
+                    className="group rounded-2xl ring-1 ring-[#2563EB]/15 shadow-[0_18px_40px_-20px_rgba(37,99,235,0.24)]"
+                  >
+                    <ProjectPreviewFrame project={inspectProject} compact />
+                  </motion.div>
 
-              <p className="text-sm leading-relaxed text-[#525866] sm:text-base">
-                {inspectProject.description}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4DF] pt-4">
-                <div className="flex flex-wrap gap-2">
-                  {inspectProject.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-[#E4E4DF] bg-[#F6F5F1] px-3 py-1 font-mono-tech text-xs text-[#525866]"
-                    >
-                      {technology}
-                    </span>
-                  ))}
+                  <div className="flex flex-wrap gap-1.5">
+                    {inspectProject.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-[#E4E4DF] bg-[#F6F5F1] px-2.5 py-1 font-mono-tech text-[11px] text-[#525866]"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <a
-                  href={inspectProject.visitUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-pill-dark"
-                >
-                  Visit Website
-                  <ExternalLink size={14} />
-                </a>
+
+                <div className="lg:col-span-7 flex flex-col gap-4">
+                  <div className="space-y-1.5">
+                    <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#717786]">
+                      Project Purpose
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#111318] sm:text-[0.95rem]">
+                      {inspectProject.description}
+                    </p>
+                  </div>
+
+                  {(inspectProject.challenge || inspectProject.solution) && (
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                      {inspectProject.challenge && (
+                        <div className="rounded-xl border border-[#E4E4DF] bg-[#F6F5F1] p-4 space-y-1">
+                          <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#717786]">
+                            Problem Addressed
+                          </div>
+                          <p className="text-xs leading-relaxed text-[#111318] sm:text-sm">
+                            {inspectProject.challenge}
+                          </p>
+                        </div>
+                      )}
+                      {inspectProject.solution && (
+                        <div className="rounded-xl border border-[#2563EB]/25 bg-[#EEF3FB]/55 p-4 space-y-1">
+                          <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#2563EB]">
+                            Solution Delivered
+                          </div>
+                          <p className="text-xs leading-relaxed text-[#111318] sm:text-sm">
+                            {inspectProject.solution}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {inspectProject.capabilities && inspectProject.capabilities.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#717786]">
+                        Key Focus Areas
+                      </div>
+                      <div className="flex flex-wrap gap-x-4 gap-y-2">
+                        {inspectProject.capabilities.map((cap) => (
+                          <span
+                            key={cap}
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111318]"
+                          >
+                            <CheckCircle2 size={13} className="text-[#2563EB] shrink-0" />
+                            {cap}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="mt-2 flex flex-wrap items-center justify-end gap-3 border-t border-[#E4E4DF] pt-4">
+                    <a
+                      href={inspectProject.visitUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cta-pill-dark"
+                    >
+                      Visit the Project
+                      <ExternalLink size={14} />
+                    </a>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </motion.div>

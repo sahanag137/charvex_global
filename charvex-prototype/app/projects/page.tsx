@@ -8,7 +8,7 @@ import { FinalCtaBand } from "@/components/home-sections"
 export const metadata: Metadata = createPageMetadata({
   title: "Client Projects & Digital Platforms Portfolio",
   description:
-    "Explore Charvex Global LLP's delivered client websites, ERP portals, institutional platforms, and internal Charvex digital products across education, business, and manufacturing.",
+    "Explore Charvex Global's delivered client websites, ERP portals, institutional platforms, and internal Charvex digital products across education, business, and manufacturing.",
   path: "/projects",
   keywords: [
     "Charvex Global Projects",
@@ -32,12 +32,12 @@ export default function ProjectsPage() {
       <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
         <div className="frame-full">
           <Reveal>
-            <div className="eyebrow-mono mb-4">01 / Selected Work &amp; Ecosystem</div>
+            <div className="eyebrow-mono mb-4">Selected Work &amp; Ecosystem</div>
             <h1 className="display-hero text-[#111318] max-w-[16ch] mb-6">
               Our Clients &amp; Flagship Platforms.
             </h1>
             <p className="text-lg sm:text-xl text-[#525866] leading-relaxed max-w-3xl">
-              Production websites, institutional management portals, and digital experiences designed and engineered by Charvex Global LLP across education, corporate enterprise, staffing, and timber manufacturing.
+              Production websites, institutional management portals, and digital experiences designed and engineered by Charvex Global across education, corporate enterprise, staffing, and timber manufacturing.
             </p>
           </Reveal>
         </div>

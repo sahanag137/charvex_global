@@ -118,7 +118,7 @@ export function buildWebsiteSchema(): Record<string, unknown> {
     url: siteUrl,
     name: brandAssets.legalName,
     description:
-      "Charvex Global LLP delivers IT consulting, custom web development, ERP systems, UI/UX branding, AI & data science, and DevOps automation solutions from Bengaluru.",
+      "Charvex Global delivers IT consulting, custom web development, ERP systems, UI/UX branding, AI & data science, and DevOps automation solutions from Bengaluru.",
     publisher: {
       "@id": `${siteUrl}/#organization`,
     },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, Compass, FileText, Globe2, Handshake, Headphones, Cpu } from "lucide-react"
+import { ArrowUpRight, Globe2, Handshake, Headphones, Cpu } from "lucide-react"
 import { aboutPageContent, brandAssets, homepageContent } from "@/lib/charvex-source"
 import { Reveal, ScrollRule, SectionIntro } from "@/components/motion-primitives"
 import { FinalCtaBand } from "@/components/home-sections"
@@ -24,50 +24,18 @@ export default function AboutPage() {
   return (
     <main className="w-full min-h-screen bg-[#F6F5F1]">
       {/* Editorial Full-Width Hero */}
-      <section className="w-full pt-32 sm:pt-36 pb-14 sm:pb-20 min-h-[62svh] flex items-end bg-[var(--surface-primary)] grid-blueprint border-b border-[#E4E4DF]">
+      <section className="w-full pt-32 sm:pt-36 pb-8 sm:pb-10 bg-[var(--surface-primary)] grid-blueprint border-b border-[#E4E4DF]">
         <div className="frame-full">
           <Reveal>
-            <h1 className="display-hero text-[#111318] max-w-none mb-16">
+            <h1 className="display-hero text-[#111318] max-w-none">
               About Charvex
             </h1>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                href={brandAssets.documents.companyProfilePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-pill-dark"
-              >
-                <FileText size={15} />
-                <span>View Company Profile</span>
-                <ArrowUpRight size={14} />
-              </a>
-              <a
-                href={brandAssets.documents.incorporationCertAboutPdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-pill-light"
-              >
-                <FileText size={15} />
-                <span>View Incorporation Certificate</span>
-                <ArrowUpRight size={14} />
-              </a>
-              <Link
-                href="/journey"
-                className="inline-flex items-center gap-2 px-4 py-3 text-sm font-display font-semibold text-[#2563EB] hover:underline"
-              >
-                <Compass size={16} />
-                <span>See Our Visionary Journey →</span>
-              </Link>
-            </div>
           </Reveal>
         </div>
       </section>
 
       {/* Company introduction: scroll-linked paragraph + geometric visual + statistics */}
-      <section className="w-full bg-[var(--surface-primary)] pt-20 sm:pt-28 pb-16 sm:pb-24" aria-labelledby="about-intro-label">
+      <section className="w-full bg-[var(--surface-primary)] pt-10 sm:pt-14 pb-16 sm:pb-24" aria-labelledby="about-intro-label">
         <div className="frame-full">
           <div className="flex flex-col items-center">
             <Stagger className="flex w-full flex-col items-center">
@@ -103,10 +71,10 @@ export default function AboutPage() {
         <div className="frame-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <ScrollProgressRail className="lg:col-span-6">
             <Stagger className="space-y-6">
-              <Item className="eyebrow-mono">01 / Foundation</Item>
+              <Item className="eyebrow-mono">Foundation</Item>
               <Item>
                 <h2 className="display-section text-[#111318]">
-                  Founded in 2025, structured as an LLP in 2026.
+                  Founded in 2025, formally incorporated in 2026.
                 </h2>
               </Item>
               <Item>
@@ -161,7 +129,7 @@ export default function AboutPage() {
       <section className="w-full bg-[var(--surface-primary)] py-20 sm:py-24 border-b border-[#E4E4DF]">
         <div className="frame-full">
           <SectionIntro
-            eyebrow="02 / Direction"
+            eyebrow="Direction"
             title="Vision & Mission"
             description="Guiding long-term digital value, engineering excellence, and industry-ready technology talent."
             replay
@@ -176,7 +144,7 @@ export default function AboutPage() {
       <section className="w-full bg-[var(--surface-primary)] py-20 sm:py-24 border-b border-[#E4E4DF]">
         <div className="frame-full">
           <SectionIntro
-            eyebrow="03 / Global Presence"
+            eyebrow="Global Presence"
             title={aboutPageContent.globalPresence.heading}
             description={aboutPageContent.globalPresence.subtitle}
             replay

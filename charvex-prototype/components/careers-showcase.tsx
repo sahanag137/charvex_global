@@ -93,7 +93,7 @@ export function CareersShowcase() {
       <section className="w-full bg-white py-20 sm:py-24 border-b border-[#E4E4DF]">
         <div className="frame-full">
           <SectionIntro
-            eyebrow="01 / Our Culture"
+            eyebrow="Our Culture"
             title="Work built around curiosity, collaboration, and engineering standards."
             description={careersContent.cultureIntro}
             className="mb-14"
@@ -103,13 +103,10 @@ export function CareersShowcase() {
             {careersContent.culturePillars.map((pillar, i) => (
               <Reveal key={pillar.title} delay={i * 0.06}>
                 <div className="py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
-                  <div className="lg:col-span-2 font-mono-tech text-sm text-[#2563EB]">
-                    {pillar.index} //
-                  </div>
-                  <div className="lg:col-span-4 font-display font-bold text-2xl text-[#111318]">
+                  <div className="lg:col-span-5 font-display font-bold text-2xl text-[#111318]">
                     {pillar.title}
                   </div>
-                  <div className="lg:col-span-6 text-base text-[#525866] leading-relaxed">
+                  <div className="lg:col-span-7 text-base text-[#525866] leading-relaxed">
                     {pillar.description}
                   </div>
                 </div>
@@ -124,7 +121,7 @@ export function CareersShowcase() {
         <div className="frame-full">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
-              <div className="eyebrow-mono mb-2">02 / Careers at Charvex</div>
+              <div className="eyebrow-mono mb-2">Careers at Charvex</div>
               <h2 className="display-section text-[#111318]">
                 Explore job openings and internship opportunities
               </h2>

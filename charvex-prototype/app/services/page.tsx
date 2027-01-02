@@ -10,7 +10,7 @@ import { FinalCtaBand } from "@/components/home-sections"
 export const metadata: Metadata = createPageMetadata({
   title: "Software, Web Development, ERP, UI/UX & AI Services in Bengaluru",
   description:
-    "Explore end-to-end IT services from Charvex Global LLP: custom web development, ERP software, UI/UX design & branding, machine learning, data analytics, and DevOps automation.",
+    "Explore end-to-end IT services from Charvex Global: custom web development, ERP software, UI/UX design & branding, machine learning, data analytics, and DevOps automation.",
   path: "/services",
   keywords: [
     "Website Development Company in Bangalore",
@@ -37,11 +37,11 @@ export default function ServicesPage() {
       <section className="w-full pt-32 sm:pt-36 pb-16 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
         <div className="frame-full">
           <Reveal>
-            <div className="eyebrow-mono mb-4">01 / Capabilities Index</div>
+            <div className="eyebrow-mono mb-4">Capabilities Index</div>
             <h1 className="display-hero text-[#111318] max-w-[16ch] mb-6">
               {servicesPageCopy.heading}
             </h1>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mb-10">
+            <div className="flex flex-col gap-5 max-w-3xl mb-10">
               {servicesPageCopy.paragraphs.map((p) => (
                 <p key={p} className="text-base sm:text-lg text-[#525866] leading-relaxed">
                   {p}
@@ -59,7 +59,6 @@ export default function ServicesPage() {
                   href={`/services/${s.id}`}
                   className="px-4 py-2 rounded-full bg-white border border-[#E4E4DF] text-xs sm:text-sm font-display font-semibold text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
                 >
-                  <span className="font-mono-tech text-[#2563EB] mr-2">{s.index}</span>
                   {s.title}
                 </Link>
               ))}
@@ -68,7 +67,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <ServicesShowcase />
+      <div id="all-services" className="scroll-mt-24">
+        <ServicesShowcase />
+      </div>
       <FinalCtaBand />
     </main>
   )

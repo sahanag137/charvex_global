@@ -28,11 +28,11 @@ const siteUrl = getSiteUrl()
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Charvex Global LLP — IT Consulting, Web Development, ERP & AI Solutions",
-    template: "%s | Charvex Global LLP",
+    default: "Charvex Global — IT Consulting, Web Development, ERP & AI Solutions",
+    template: "%s | Charvex Global",
   },
   description:
-    "Charvex Global LLP is a Bengaluru-based IT consulting and custom software engineering partner delivering web development, ERP systems, AI & data science, UI/UX design, and DevOps automation.",
+    "Charvex Global is a Bengaluru-based IT consulting and custom software engineering partner delivering web development, ERP systems, AI & data science, UI/UX design, and DevOps automation.",
   keywords: [
     "Website Development Company in Bangalore",
     "Custom Software Development",
@@ -41,31 +41,31 @@ export const metadata: Metadata = {
     "Data Analytics Services",
     "UI/UX Design Services",
     "IT Consulting Services",
-    "Charvex Global LLP",
+    "Charvex Global",
   ],
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Charvex Global LLP — Enterprise Software, AI & Digital Solutions",
+    title: "Charvex Global — Enterprise Software, AI & Digital Solutions",
     description:
       "Bengaluru-based IT consulting and custom software development company specializing in web platforms, ERP systems, UI/UX branding, AI & data science, and DevOps automation.",
     url: siteUrl,
-    siteName: "Charvex Global LLP",
+    siteName: "Charvex Global",
     locale: "en_IN",
     type: "website",
     images: [
       {
         url: buildAbsoluteUrl("/logo.png"),
-        alt: "Charvex Global LLP Logo",
+        alt: "Charvex Global Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Charvex Global LLP — IT Consulting & Software Engineering",
+    title: "Charvex Global — IT Consulting & Software Engineering",
     description:
-      "Custom web development, ERP software, UI/UX design, AI & data science, and DevOps automation from Charvex Global LLP in Bengaluru.",
+      "Custom web development, ERP software, UI/UX design, AI & data science, and DevOps automation from Charvex Global in Bengaluru.",
     images: [buildAbsoluteUrl("/logo.png")],
   },
   robots: {

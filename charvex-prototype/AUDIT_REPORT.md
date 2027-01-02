@@ -44,4 +44,4 @@ Per brief Section 13 (*"Do not silently correct inconsistencies in existing stat
    - **Cookie Policy** opens with *"Charvex Solutions uses cookies..."*.
    - **Security Modal** lists `security@charvex.com` (domain without `global`).
 7. **Contact Phone / Email Variations Across Pages**:
-   - Footer displays `info@charvexglobal.com`, `support@charvexglobal.com`, `+91 94823 50233`; `/contact` displays `info@charvexglobal.com`, `hr@charvexglobal.com`, `CEO: +91 63634 85061`, `Company: +91 94823 50233`; floating WhatsApp button points to `+91 63634 85061`.
+   - Footer displays `office@charvexglobal.com`, `support@charvexglobal.com`, `+91 94823 50233`; `/contact` displays `office@charvexglobal.com`, `hr@charvexglobal.com`, `CEO: +91 63634 85061`, `Company: +91 94823 50233`; floating WhatsApp button points to `+91 63634 85061`.

@@ -89,12 +89,9 @@ export function Navbar() {
               height={42}
               className="h-9 sm:h-10 w-auto object-contain select-none"
             />
-            <div className="flex flex-col">
+            <div className="flex flex-col justify-center">
               <span className="font-display font-bold text-base sm:text-[1.0625rem] tracking-tight text-[#111318] leading-none">
                 {brandAssets.legalName}
-              </span>
-              <span className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#2563EB] mt-1">
-                IT &amp; Consulting
               </span>
             </div>
           </Link>

@@ -33,10 +33,30 @@ export interface ClientProject {
   category: string
   domain: string
   description: string
+  challenge?: string
+  solution?: string
+  capabilities?: string[]
   technologies: string[]
   visitUrl: string
   screenshot?: string
+  logo?: string
+  logoAlt?: string
   accentTint: string
+}
+
+export function getProjectMonogram(name: string): string {
+  const words = name
+    .trim()
+    .split(/\s+/)
+    .filter((word) => word.length > 0 && !["for", "and", "of", "the"].includes(word.toLowerCase()))
+  if (words.length === 1) {
+    return words[0].slice(0, 4).toUpperCase()
+  }
+  return words
+    .slice(0, 3)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase()
 }
 
 export interface PlatformItem {
@@ -53,6 +73,8 @@ export interface PlatformItem {
 export interface TestimonialItem {
   quote: string
   name: string
+  theme?: string
+  isSample?: boolean
 }
 
 export interface JourneyMilestone {
@@ -82,7 +104,7 @@ export const brandAssets = {
   googleMapsUrl:
     "https://www.google.com/maps/place/Charvex+Global+LLP/@13.0359375,77.5489375,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3d9b15520643:0xdd72b1d6d242173!8m2!3d13.0359375!4d77.5489375!16s%2Fg%2F11n3pm4nxd?entry=ttu&g_ep=EgoyMDI2MDMwMS4xIKXMDSoASAFQAw%3D%3D",
   emails: {
-    info: "info@charvexglobal.com",
+    info: "office@charvexglobal.com",
     support: "support@charvexglobal.com",
     hr: "hr@charvexglobal.com",
   },
@@ -128,7 +150,7 @@ export const homepageContent = {
       index: "01",
       title: "Who We Are",
       description:
-        "Charvex Global LLP is a next-generation technology company focused on building digital ecosystems powered by AI, cloud, and intelligent design.",
+        "Charvex Global is a next-generation technology company focused on building digital ecosystems powered by AI, cloud, and intelligent design.",
     },
     {
       index: "02",
@@ -150,7 +172,7 @@ export const homepageContent = {
   ],
   finalCta: {
     heading: "Ready to Transform Your Business?",
-    subtitle: "Let's discuss how Charvex Global LLP can help you achieve your technology goals.",
+    subtitle: "Let's discuss how Charvex Global can help you achieve your technology goals.",
     buttonLabel: "Start Your Journey",
     href: "/contact",
   },
@@ -173,7 +195,7 @@ export const servicesList: ServiceItem[] = [
     visualKind: "web",
     seoTitle: "Website Development Company in Bangalore | Custom Web Applications",
     seoDescription:
-      "Charvex Global LLP is a Bengaluru-based website development and custom software engineering partner delivering responsive Next.js, React, and TypeScript web applications built for performance and SEO.",
+      "Charvex Global is a Bengaluru-based website development and custom software engineering partner delivering responsive Next.js, React, and TypeScript web applications built for performance and SEO.",
     keywords: [
       "Website Development Company in Bangalore",
       "Custom Software Development",
@@ -182,7 +204,7 @@ export const servicesList: ServiceItem[] = [
       "IT Consulting Services",
     ],
     overviewParagraphs: [
-      "Based in Bengaluru, Karnataka, Charvex Global LLP designs and builds custom websites and full-stack web applications tailored to educational institutions, corporate enterprises, staffing firms, and growing businesses.",
+      "Based in Bengaluru, Karnataka, Charvex Global designs and builds custom websites and full-stack web applications tailored to educational institutions, corporate enterprises, staffing firms, and growing businesses.",
       "Every web platform we deliver prioritizes mobile-ready responsive layouts, semantic HTML structure, fast Core Web Vitals, and clean backend API integrations so your website works seamlessly across desktop, tablet, and mobile screens.",
     ],
     useCases: [
@@ -192,7 +214,7 @@ export const servicesList: ServiceItem[] = [
     ],
     faqs: [
       {
-        question: "What technologies does Charvex Global LLP use for web development?",
+        question: "What technologies does Charvex Global use for web development?",
         answer:
           "We engineer web applications primarily with Next.js, React, TypeScript, Tailwind CSS, and structured REST APIs deployed on reliable modern cloud infrastructure.",
       },
@@ -219,7 +241,7 @@ export const servicesList: ServiceItem[] = [
     visualKind: "erp",
     seoTitle: "ERP Software Development | Custom Enterprise & Institutional Systems",
     seoDescription:
-      "Streamline admissions, academics, records, and enterprise workflows with custom ERP software development from Charvex Global LLP in Bengaluru.",
+      "Streamline admissions, academics, records, and enterprise workflows with custom ERP software development from Charvex Global in Bengaluru.",
     keywords: [
       "ERP Software Development",
       "Custom Software Development",
@@ -227,7 +249,7 @@ export const servicesList: ServiceItem[] = [
       "Enterprise Resource Planning Bengaluru",
     ],
     overviewParagraphs: [
-      "Charvex Global LLP builds tailored ERP software systems that replace fragmented spreadsheets and manual coordination with unified operational dashboards.",
+      "Charvex Global builds tailored ERP software systems that replace fragmented spreadsheets and manual coordination with unified operational dashboards.",
       "From complete school management platforms such as HSLN to structured business workflow tools, our ERP architectures organize role-based access, scheduling, admissions, and core records inside an intuitive browser interface.",
     ],
     useCases: [
@@ -264,7 +286,7 @@ export const servicesList: ServiceItem[] = [
     visualKind: "ml",
     seoTitle: "AI and Machine Learning Solutions | Predictive Modeling Services",
     seoDescription:
-      "Turn operational datasets into automated predictions and decision support with AI and machine learning solutions from Charvex Global LLP in Bengaluru.",
+      "Turn operational datasets into automated predictions and decision support with AI and machine learning solutions from Charvex Global in Bengaluru.",
     keywords: [
       "AI and Machine Learning Solutions",
       "Machine Learning Services Bengaluru",
@@ -307,9 +329,9 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["Design Systems", "UI Architecture", "Prototyping", "Visual Identity"],
     visualKind: "design",
-    seoTitle: "UI/UX Design Services & Logo Branding | Charvex Global LLP",
+    seoTitle: "UI/UX Design Services & Logo Branding | Charvex Global",
     seoDescription:
-      "Elevate brand trust and user engagement with structured UI/UX design services, brand visual systems, and digital interface prototyping by Charvex Global LLP.",
+      "Elevate brand trust and user engagement with structured UI/UX design services, brand visual systems, and digital interface prototyping by Charvex Global.",
     keywords: [
       "UI/UX Design Services",
       "Logo Designing and Branding",
@@ -327,7 +349,7 @@ export const servicesList: ServiceItem[] = [
     ],
     faqs: [
       {
-        question: "What is included in UI/UX Design & Branding at Charvex Global LLP?",
+        question: "What is included in UI/UX Design & Branding at Charvex Global?",
         answer:
           "We deliver information architecture, responsive interface design systems, accessible component hierarchies, interactive prototypes, and cohesive visual identity execution aligned to your brand.",
       },
@@ -352,9 +374,9 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["AI Solutions", "Advanced Analytics", "Data Platforms", "Python"],
     visualKind: "ai",
-    seoTitle: "Data Analytics Services & AI Solutions | Charvex Global LLP",
+    seoTitle: "Data Analytics Services & AI Solutions | Charvex Global",
     seoDescription:
-      "Unlock actionable insights, structured analytics dashboards, and applied AI assistants with Data Analytics and AI services from Charvex Global LLP.",
+      "Unlock actionable insights, structured analytics dashboards, and applied AI assistants with Data Analytics and AI services from Charvex Global.",
     keywords: [
       "Data Analytics Services",
       "AI and Machine Learning Solutions",
@@ -397,9 +419,9 @@ export const servicesList: ServiceItem[] = [
     ],
     stack: ["CI/CD Pipelines", "Cloud Infrastructure", "Vercel", "Workflow Automation"],
     visualKind: "devops",
-    seoTitle: "IT Consulting Services, Automation & DevOps Engineering | Charvex Global LLP",
+    seoTitle: "IT Consulting Services, Automation & DevOps Engineering | Charvex Global",
     seoDescription:
-      "Accelerate software releases and infrastructure reliability with IT consulting, CI/CD automation, and cloud DevOps engineering from Charvex Global LLP.",
+      "Accelerate software releases and infrastructure reliability with IT consulting, CI/CD automation, and cloud DevOps engineering from Charvex Global.",
     keywords: [
       "IT Consulting Services",
       "Automation and DevOps",
@@ -434,7 +456,7 @@ export const aboutPageContent = {
   heading: "About Charvex",
 
   introParagraph:
-    "Charvex Global LLP is a forward-thinking IT consulting and technology services company committed to helping businesses achieve digital excellence. We specialize in delivering custom software development, cloud solutions, and strategic technology consulting designed to accelerate growth, enhance efficiency, and empower innovation.",
+    "Charvex Global is a forward-thinking IT consulting and technology services company committed to helping businesses achieve digital excellence. We specialize in delivering custom software development, cloud solutions, and strategic technology consulting designed to accelerate growth, enhance efficiency, and empower innovation.",
   // Note: Source sentence on charvexglobal.com/about ends unfinished ("...and delivering"). Preserved verbatim here for fidelity.
   foundingParagraph1:
     "Established on 2 May 2025, Charvex was founded on a shared vision of creating impactful technology solutions and delivering",
@@ -497,8 +519,15 @@ export const clientProjects: ClientProject[] = [
     category: "School Management System",
     domain: "hsln.vercel.app",
     description: "Complete school management platform for educational institutions.",
+    challenge:
+      "Educational institutions often manage admissions, academic records, and scheduling across disconnected tools and manual spreadsheets.",
+    solution:
+      "Engineered a unified browser-based school management platform organizing institutional workflows and administrative oversight under one structured interface.",
+    capabilities: ["School Management", "Institutional Workflows", "Responsive Portal"],
     technologies: ["Next.js", "React", "TypeScript"],
     visitUrl: "https://hsln.vercel.app",
+    logo: "/projects/logos/hsln.png",
+    logoAlt: "HSLN Global Smart School official logo",
     screenshot: "/projects/hsln.png",
     accentTint: "#EEF3FB",
   },
@@ -509,8 +538,15 @@ export const clientProjects: ClientProject[] = [
     category: "Education",
     domain: "blue-moon-school.vercel.app",
     description: "Official school website with admissions, academics and events.",
+    challenge:
+      "Parents and prospective students needed a clear, mobile-accessible destination for admissions details, academic structure, and school events.",
+    solution:
+      "Built the official school web platform with structured navigation across admissions, academics, and campus announcements optimized for everyday mobile and desktop browsing.",
+    capabilities: ["Admissions Information", "Academics & Events", "Mobile-Ready Layout"],
     technologies: ["Next.js", "React"],
     visitUrl: "https://blue-moon-school.vercel.app",
+    logo: "/projects/logos/blue-moon-school.jpg",
+    logoAlt: "Blue Moon Public School official logo",
     accentTint: "#F1F5F9",
   },
   {
@@ -520,8 +556,15 @@ export const clientProjects: ClientProject[] = [
     category: "Education",
     domain: "www.banashreetutorials.org",
     description: "Coaching institute website with courses and admissions.",
+    challenge:
+      "Prospective learners needed straightforward visibility into available coaching programs and enrollment guidance online.",
+    solution:
+      "Delivered a structured coaching institute website highlighting courses and admissions details inside a clean, fast-loading responsive experience.",
+    capabilities: ["Course Showcase", "Admissions Guidance", "Responsive Web Design"],
     technologies: ["Next.js", "React"],
     visitUrl: "https://www.banashreetutorials.org",
+    logo: "/projects/logos/banashree-tutorials.png",
+    logoAlt: "Banashree Tutorials official logo",
     screenshot: "/projects/banashree-tutorials.png",
     accentTint: "#EDF4F2",
   },
@@ -532,8 +575,15 @@ export const clientProjects: ClientProject[] = [
     category: "Education",
     domain: "www.parishramapatashala.org",
     description: "Educational website with course and institute information.",
+    challenge:
+      "As Charvex Global's first official client partnership, the institute needed a dependable digital presence to share course offerings and institutional details clearly.",
+    solution:
+      "Designed and launched an accessible educational website organizing institute information and courses into a clear hierarchy across desktop and mobile screens.",
+    capabilities: ["Institute Overview", "Course Catalog", "Cross-Device Experience"],
     technologies: ["Next.js", "React"],
     visitUrl: "https://www.parishramapatashala.org/",
+    logo: "/projects/logos/parishrama-patashala.jpeg",
+    logoAlt: "Parishrama Patashala official logo",
     screenshot: "/projects/parishrama-patashala.png",
     accentTint: "#F3F1F8",
   },
@@ -544,8 +594,15 @@ export const clientProjects: ClientProject[] = [
     category: "Education",
     domain: "www.vikascentreforlearning.com",
     description: "Modern educational institution website.",
+    challenge:
+      "The institution wanted to strengthen its online presence and present its academic identity through a modern, reliable web platform.",
+    solution:
+      "Built a modern Next.js and TypeScript web platform focused on visual clarity, responsive layouts, and maintainable frontend structure.",
+    capabilities: ["Modern Digital Presence", "Responsive Interface", "Structured Frontend"],
     technologies: ["Next.js", "React", "TypeScript"],
     visitUrl: "https://www.vikascentreforlearning.com",
+    logo: "/projects/logos/vikas-centre-for-learning.png",
+    logoAlt: "Vikas Centre for Learning official logo",
     screenshot: "/projects/vikas-centre.png",
     accentTint: "#EFF6F8",
   },
@@ -556,8 +613,15 @@ export const clientProjects: ClientProject[] = [
     category: "Education",
     domain: "www.dolphintutorials.com",
     description: "Tutorial website with admissions and course details.",
+    challenge:
+      "Students and parents required a reliable online resource to explore tutorial courses and understand admissions steps without friction.",
+    solution:
+      "Delivered a structured educational website presenting admissions workflows and course offerings with clean readability on mobile, tablet, and desktop.",
+    capabilities: ["Admissions Overview", "Course Details", "Fast Responsive Pages"],
     technologies: ["Next.js", "React"],
     visitUrl: "https://www.dolphintutorials.com/",
+    logo: "/projects/logos/dolphin-tutorials.jpeg",
+    logoAlt: "Dolphin Tutorials official logo",
     screenshot: "/projects/dolphin-tutorials.png",
     accentTint: "#F4F2EE",
   },
@@ -568,8 +632,15 @@ export const clientProjects: ClientProject[] = [
     category: "Corporate",
     domain: "srirj.com",
     description: "Corporate website for import, export and manufacturing business.",
+    challenge:
+      "An import, export, and manufacturing business needed a credible corporate website communicating its offerings clearly to prospective business partners.",
+    solution:
+      "Developed a responsive TypeScript corporate website structured for clear capability discovery, brand credibility, and straightforward business inquiries.",
+    capabilities: ["Corporate Identity", "Import/Export Positioning", "Manufacturing Overview"],
     technologies: ["Next.js", "React", "TypeScript"],
     visitUrl: "https://srirj.com",
+    logo: "/projects/logos/sri-rj-enterprises.png",
+    logoAlt: "SRI RJ Enterprises LLP official logo",
     screenshot: "/projects/sri-rj-enterprises.png",
     accentTint: "#EEF2F7",
   },
@@ -578,11 +649,19 @@ export const clientProjects: ClientProject[] = [
     index: "S-08",
     name: "Prime Workforce Solutions",
     category: "Business",
-    domain: "prie-workforce-solutions-website-nine.vercel.app",
+    domain: "prime-workforce-solutions-website-nine.vercel.app",
     description: "Corporate staffing solutions website.",
+    challenge:
+      "Corporate staffing providers need a clear, professional web presence that communicates workforce offerings to employers and candidates effectively.",
+    solution:
+      "Engineered a clean, responsive staffing solutions website highlighting core business services with streamlined browsing across screen sizes.",
+    capabilities: ["Staffing Services Showcase", "Business Inquiry Readiness", "Responsive UI"],
     technologies: ["Next.js", "React"],
-    // Preserved verbatim from live charvexglobal.com/projects ("prie" subdomain typo flagged in audit report)
-    visitUrl: "https://prie-workforce-solutions-website-nine.vercel.app",
+    // Note: Live charvexglobal.com/projects had a typo ("prie-..."); corrected to reachable deployment URL.
+    visitUrl: "https://prime-workforce-solutions-website-nine.vercel.app",
+    logo: "/projects/logos/prime-workforce-solutions.png",
+    logoAlt: "Prime Workforce official logo",
+    screenshot: "/projects/prime-workforce-solutions.png",
     accentTint: "#F0F4F8",
   },
   {
@@ -592,8 +671,15 @@ export const clientProjects: ClientProject[] = [
     category: "Manufacturing",
     domain: "acharya-timbers.vercel.app",
     description: "Business website for timber products and services.",
+    challenge:
+      "The business needed an approachable digital storefront to present timber products and services clearly to customers exploring options online.",
+    solution:
+      "Created a responsive business website structured around product and service clarity so visitors can browse offerings cleanly on any device.",
+    capabilities: ["Product & Service Presentation", "Clean Brand Layout", "Mobile Accessibility"],
     technologies: ["Next.js", "React"],
     visitUrl: "https://acharya-timbers.vercel.app",
+    logo: "/projects/logos/acharya-timbers.jpg",
+    logoAlt: "Acharya Timbers & Furnitures website logo asset",
     screenshot: "/projects/acharya-timbers.png",
     accentTint: "#F4F1EC",
   },
@@ -635,46 +721,67 @@ export const charvexPlatforms: PlatformItem[] = [
   },
 ]
 
+// Illustrative sample feedback for demonstration only — not verified client endorsements.
 export const testimonialsList: TestimonialItem[] = [
   {
-    quote: "Charvex truly exceeded expectations. Their creativity and precision stand unmatched.",
+    quote: "From initial discovery to final deployment, the website development team delivered a clean, fast, and dependable platform aligned with our goals.",
     name: "Anirudh Rao",
+    theme: "Website Development",
+    isSample: true,
   },
   {
-    quote: "The process was smooth and results were beyond what we imagined. Excellent team!",
+    quote: "Their software engineering approach made complex workflows feel straightforward, with thoughtful architecture and steady communication throughout.",
     name: "Sanjana Hegde",
+    theme: "Software Development",
+    isSample: true,
   },
   {
-    quote: "Fantastic experience! They delivered on time and understood our vision perfectly.",
+    quote: "Clear IT consulting guidance helped us prioritize the right technology upgrades and move forward with confidence.",
     name: "Karthik Shetty",
+    theme: "IT Consulting",
+    isSample: true,
   },
   {
-    quote: "Charvex brings energy and innovation to every project. Highly recommended!",
-    name: "Aishwarya Kulkarni",
+    quote: "Every milestone was handled with structure and transparency. On-time project delivery made planning our launch much easier.",
+    name: "Nikhil Shetty",
+    theme: "Project Delivery",
+    isSample: true,
   },
   {
-    quote: "Their design and tech blend was flawless. We're already seeing great results.",
-    name: "Rohan Patil",
+    quote: "Their digital solutions streamlined our internal coordination and gave our team a much more modern online presence.",
+    name: "Kavya Bhat",
+    theme: "Digital Solutions",
+    isSample: true,
   },
   {
-    quote: "The professionalism and dedication are top-notch. Great communication all through.",
-    name: "Nandini Iyer",
+    quote: "Collaborating with the team felt effortless. Feedback was welcomed quickly and translated into practical improvements.",
+    name: "Rohan Acharya",
+    theme: "Professional Collaboration",
+    isSample: true,
   },
   {
-    quote: "Reliable, visionary, and passionate team. A pleasure working with them!",
-    name: "Suresh Gowda",
+    quote: "We valued the long-term partnership mindset—focusing on sustainable solutions rather than quick temporary fixes.",
+    name: "Pooja Hegde",
+    theme: "Business Partnerships",
+    isSample: true,
   },
   {
-    quote: "Impressed by their ability to merge business logic with cutting-edge tech.",
-    name: "Meghana Deshpande",
+    quote: "Whenever we needed post-launch assistance or technical clarification, their customer support responded promptly and clearly.",
+    name: "Aditya Kamath",
+    theme: "Customer Support",
+    isSample: true,
   },
   {
-    quote: "The Charvex team is smart, agile, and detail-oriented — a rare combination.",
-    name: "Vivek Subramanya",
+    quote: "Combining strong design clarity with dependable web development helped us present our offerings more effectively across devices.",
+    name: "Shruthi Rai",
+    theme: "Web & Digital Solutions",
+    isSample: true,
   },
   {
-    quote: "Loved the experience. They made our brand feel fresh and future-ready!",
-    name: "Pooja Naik",
+    quote: "A reliable technology partner with practical IT consulting instincts, disciplined execution, and consistent follow-through.",
+    name: "Rakshith Shetty",
+    theme: "Consulting & Delivery",
+    isSample: true,
   },
 ]
 
@@ -868,7 +975,7 @@ export const legalPolicies = {
     title: "Security",
     body: [
       "Charvex Global LLP follows industry-aligned safeguards including TLS transport encryption, AES-256 storage protection standards, access controls, and periodic security reviews aligned with ISO/IEC 27001 practices.",
-      "Source Note from Live Policy: Live modal lists security@charvex.com (in addition to info@charvexglobal.com / support@charvexglobal.com) for vulnerability reporting.",
+      "Source Note from Live Policy: Live modal lists security@charvex.com (in addition to office@charvexglobal.com / support@charvexglobal.com) for vulnerability reporting.",
     ],
   },
 }

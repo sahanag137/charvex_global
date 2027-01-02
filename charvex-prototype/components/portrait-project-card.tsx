@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type MouseEvent } from "react"
+import { useReducedMotion } from "framer-motion"
 import { ArrowUpRight, Maximize2 } from "lucide-react"
 import type { ClientProject } from "@/lib/charvex-source"
 
@@ -19,9 +20,28 @@ export function PortraitProjectCard({
   onHoverChange,
   onFocusIndex,
 }: PortraitProjectCardProps) {
-  const [imgFailed, setImgFailed] = useState(false)
+  const [logoFailed, setLogoFailed] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
+  const reduceMotion = !!useReducedMotion()
   const restingTilt = index % 2 === 0 ? -1.15 : 1.15
+
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
+    if (reduceMotion) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width - 0.5
+    const py = (event.clientY - rect.top) / rect.height - 0.5
+    setTilt({
+      rx: Number((-py * 6).toFixed(2)),
+      ry: Number((px * 7).toFixed(2)),
+    })
+  }
+
+  const cardTransform = reduceMotion
+    ? "none"
+    : isHovered
+      ? `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) rotateZ(0deg) translateY(-10px) translateZ(14px)`
+      : `perspective(1100px) rotateX(0deg) rotateY(0deg) rotateZ(${restingTilt}deg) translateY(0px) translateZ(0px)`
 
   return (
     <article
@@ -30,89 +50,57 @@ export function PortraitProjectCard({
         setIsHovered(true)
         onHoverChange?.(true)
       }}
+      onMouseMove={handleMouseMove}
       onMouseLeave={() => {
         setIsHovered(false)
+        setTilt({ rx: 0, ry: 0 })
         onHoverChange?.(false)
       }}
       onFocus={() => onFocusIndex?.(index)}
       style={{
-        transform: isHovered ? "rotate(0deg) translateY(-10px)" : `rotate(${restingTilt}deg) translateY(0px)`,
-        transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transform: cardTransform,
+        transition: isHovered
+          ? "transform 160ms ease-out, box-shadow 320ms ease, border-color 320ms ease"
+          : "transform 460ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, border-color 320ms ease",
+        transformStyle: "preserve-3d",
       }}
-      className="marquee-card group relative flex h-[540px] w-full flex-col overflow-hidden rounded-[24px] border border-[#E4E4DF] bg-white p-5 shadow-[0_14px_34px_rgba(17,19,24,0.06)] transition-shadow duration-300 hover:border-[#2563EB]/40 hover:shadow-[0_26px_60px_rgba(17,19,24,0.12)] cursor-pointer"
+      className="marquee-card group relative flex h-[540px] w-full flex-col overflow-hidden rounded-[24px] border border-[#E4E4DF] bg-white p-5 shadow-[0_14px_34px_rgba(17,19,24,0.06)] hover:border-[#2563EB]/45 hover:shadow-[0_28px_64px_-16px_rgba(37,99,235,0.20),0_16px_36px_-18px_rgba(17,19,24,0.16)] cursor-pointer"
     >
+      {/* Subtle top Charvex blue hairline accent that sweeps in on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-[#2563EB] transition-transform duration-300 ease-out scale-x-0 group-hover:scale-x-100"
+      />
+
       {/* Card Header */}
-      <div className="flex h-[52px] shrink-0 items-start justify-between gap-2 border-b border-[#E4E4DF] pb-3">
-        <div className="min-w-0 flex-1">
-          <span className="block font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[#2563EB]">
-            {project.index}
-          </span>
-          <div className="mt-0.5 truncate font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#717786]">
+      <div className="flex h-[42px] shrink-0 items-center justify-between gap-2 border-b border-[#E4E4DF] pb-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]/75 transition-transform duration-300 group-hover:scale-125 group-hover:bg-[#2563EB]"
+          />
+          <div className="truncate font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#2563EB]">
             {project.category}
           </div>
         </div>
-        <span className="max-w-[128px] shrink-0 truncate rounded-full border border-[#E4E4DF] bg-[#F6F5F1] px-2.5 py-1 font-mono-tech text-[10px] text-[#525866]">
-          {project.domain}
-        </span>
       </div>
 
-      {/* Vertical Portrait Browser Window Showcase */}
-      <div
-        className="relative my-4 h-[236px] w-full shrink-0 overflow-hidden rounded-2xl border border-[#E4E4DF]"
-        style={{ background: project.accentTint || "#EEF3FB" }}
-      >
-        {/* Minimal Browser Bar */}
-        <div className="h-6 bg-white/90 border-b border-[#E4E4DF] px-3 flex items-center justify-between">
-          <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D8D8D2]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D8D8D2]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
-          </div>
-          <span className="font-mono-tech text-[9px] text-[#717786] truncate max-w-[130px]">
-            {project.domain}
+      {/* Direct Official Project Logo (no box or coloured backdrop) */}
+      <div className="relative my-4 flex h-[236px] w-full shrink-0 items-center justify-center overflow-hidden px-4 py-2">
+        {!logoFailed && project.logo ? (
+          <img
+            src={project.logo}
+            alt={project.logoAlt || `${project.name} official logo`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setLogoFailed(true)}
+            className="h-full max-h-[200px] w-auto max-w-[90%] object-contain object-center transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <span className="text-center font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#717786]">
+            Logo Unavailable
           </span>
-        </div>
-
-        {/* Project Visual */}
-        <div className="relative w-full h-[calc(100%-1.5rem)] overflow-hidden">
-          {!imgFailed && project.screenshot ? (
-            <img
-              src={project.screenshot}
-              alt={`${project.name} — ${project.category} website designed and engineered by Charvex Global LLP`}
-              loading="lazy"
-              decoding="async"
-              onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-          ) : (
-            <div className="p-5 h-full flex flex-col justify-between bg-gradient-to-br from-white via-[#F9FAFB] to-[#EEF3FB]">
-              <div>
-                <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[#2563EB] mb-2">
-                  Live Production Site
-                </div>
-                <div className="font-display font-bold text-xl text-[#111318] leading-tight">
-                  {project.name}
-                </div>
-              </div>
-              <p className="text-xs text-[#525866] leading-relaxed">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-1">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-white border border-[#E4E4DF] text-[#525866]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Subtle bottom fade */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/5 to-transparent" />
-        </div>
+        )}
       </div>
 
       {/* Card Title, Description, Tech & Actions */}
@@ -147,7 +135,7 @@ export function PortraitProjectCard({
                 onClick={(event) => event.stopPropagation()}
                 className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-[#111318] hover:text-[#2563EB] transition-colors group/link"
               >
-                Visit Website
+                Visit the Project
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
               </a>
             ) : (

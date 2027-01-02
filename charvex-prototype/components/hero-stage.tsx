@@ -1,11 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { ArrowUpRight, Compass, ArrowRight } from "lucide-react"
-import { brandAssets, homepageContent } from "@/lib/charvex-source"
+import { homepageContent } from "@/lib/charvex-source"
 
 export function HeroStage() {
+  const prefersReduced = useReducedMotion()
+
   return (
     <section className="relative w-full min-h-[92svh] flex flex-col justify-between bg-[var(--surface-primary)] grid-blueprint overflow-hidden pt-28 sm:pt-32 lg:pt-36">
 
@@ -62,84 +64,72 @@ export function HeroStage() {
             </motion.div>
           </div>
 
-          {/* Right Composition: Nexvia-inspired Geometric Halo Prism & Monospace Spec Callouts */}
+          {/* Right Composition: 3D Digital Infrastructure Illustration */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 relative hidden md:flex items-center justify-center min-h-[430px] lg:min-h-[490px]"
+            initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 relative flex items-center justify-center lg:justify-end"
+            style={{ perspective: "1400px" }}
           >
-            {/* Large Watermark Depth Layer */}
-            <div
-              aria-hidden="true"
-              className="absolute select-none pointer-events-none font-display font-bold tracking-tighter text-[#111318]/[0.035]"
-              style={{ fontSize: "clamp(5.5rem, 11vw, 9.5rem)", lineHeight: 0.9 }}
+            <motion.div
+              animate={
+                prefersReduced
+                  ? undefined
+                  : {
+                      y: [0, -10, 0],
+                      rotateY: [-2.2, 2.2, -2.2],
+                      rotateX: [1.2, -1.0, 1.2],
+                    }
+              }
+              transition={{
+                duration: 9.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{ transformStyle: "preserve-3d" }}
+              className="relative w-full max-w-[340px] sm:max-w-[430px] md:max-w-[490px] lg:max-w-[580px] aspect-square lg:scale-[1.12] xl:scale-[1.18] lg:origin-center select-none pointer-events-none"
             >
-              AI·ERP
-            </div>
-
-            {/* Concentric Orbital Blueprint Rings */}
-            <div className="relative w-[360px] h-[360px] xl:w-[410px] xl:h-[410px] flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-[#D9DCE3]" />
-              <div className="absolute inset-6 rounded-full border border-dashed border-[#2563EB]/30" />
-              <div className="absolute inset-14 rounded-full bg-white border border-[#E4E4DF] shadow-[0_24px_64px_rgba(17,19,24,0.08)] flex flex-col items-center justify-center p-8 text-center">
+              <div
+                className="relative h-full w-full overflow-hidden"
+                style={{
+                  maskImage: "radial-gradient(ellipse 74% 74% at 50% 50%, #000 58%, transparent 98%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 74% 74% at 50% 50%, #000 58%, transparent 98%)",
+                }}
+              >
                 <img
-                  src={brandAssets.logoPath}
-                  alt="Charvex Logo"
-                  width={84}
-                  height={88}
-                  className="h-20 w-auto object-contain mb-4"
+                  src="/hero-infrastructure.jpg"
+                  alt="3D transparent glass architectural platforms with floating cobalt-blue cubes representing Charvex Global digital infrastructure"
+                  width={1024}
+                  height={1024}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-contain"
                 />
-                <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#2563EB]">
-                  Enterprise Architecture
-                </div>
-                <div className="font-display font-bold text-lg text-[#111318] mt-1">
-                  AI · Cloud · ERP · Web
-                </div>
-              </div>
 
-              {/* Thin Leader-Line Callout: Top Left */}
-              <div className="hidden sm:flex items-center gap-2 absolute -left-8 top-10">
-                <div className="bg-white border border-[#E4E4DF] rounded-lg px-3 py-1.5 shadow-xs">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#2563EB]">
-                    01 // Core
-                  </div>
-                  <div className="font-display text-xs font-semibold text-[#111318]">
-                    AI &amp; Data Platforms
-                  </div>
-                </div>
-                <span className="w-8 h-px bg-[#2563EB]/45" />
+                {/* Subtle shifting studio light reflection */}
+                {!prefersReduced && (
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ x: "-120%", opacity: 0 }}
+                    animate={{ x: ["-120%", "140%"], opacity: [0, 0.22, 0] }}
+                    transition={{
+                      duration: 7.5,
+                      repeat: Infinity,
+                      repeatDelay: 2.5,
+                      ease: "easeInOut",
+                    }}
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.55) 48%, rgba(147,197,253,0.18) 54%, transparent 68%)",
+                    }}
+                  />
+                )}
               </div>
-
-              {/* Thin Leader-Line Callout: Bottom Right */}
-              <div className="hidden sm:flex items-center gap-2 absolute -right-6 bottom-12">
-                <span className="w-8 h-px bg-[#2563EB]/45" />
-                <div className="bg-white border border-[#E4E4DF] rounded-lg px-3 py-1.5 shadow-xs">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#2563EB]">
-                    02 // Status
-                  </div>
-                  <div className="font-display text-xs font-semibold text-[#111318]">
-                    Est. {brandAssets.establishedDate}
-                  </div>
-                </div>
-              </div>
-            </div>
+            </motion.div>
           </motion.div>
-        </div>
-      </div>
-
-      {/* Bottom Full-Width Disciplines Strip + Subtle Sweeping Border */}
-      <div className="relative z-10 w-full border-t border-[#E4E4DF] bg-white">
-        <div className="frame-full py-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="font-mono-tech uppercase tracking-[0.14em] text-[#717786]">
-            Web Development · ERP Systems · Machine Learning · UI/UX · AI &amp; Data Science · DevOps
-          </div>
-          <Link
-            href="/journey"
-            className="font-mono-tech uppercase tracking-[0.12em] text-[#2563EB] link-underline inline-flex items-center gap-1"
-          >
-            Our Visionary Journey <ArrowUpRight size={13} />
-          </Link>
         </div>
       </div>
     </section>

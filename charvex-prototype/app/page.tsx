@@ -11,9 +11,9 @@ import {
 } from "@/components/home-sections"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Charvex Global LLP — Website Development, ERP, AI & IT Consulting in Bengaluru",
+  title: "Charvex Global — Website Development, ERP, AI & IT Consulting in Bengaluru",
   description:
-    "Charvex Global LLP builds custom web applications, ERP software, UI/UX & brand systems, AI & data analytics solutions, and automated DevOps infrastructure from Bengaluru, India.",
+    "Charvex Global builds custom web applications, ERP software, UI/UX & brand systems, AI & data analytics solutions, and automated DevOps infrastructure from Bengaluru, India.",
   path: "/",
   keywords: [
     "Website Development Company in Bangalore",

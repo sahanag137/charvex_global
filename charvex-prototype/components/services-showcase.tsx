@@ -13,14 +13,17 @@ import Link from "next/link"
 import {
   motion,
   useInView,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
+  type MotionValue,
   type Variants,
 } from "framer-motion"
 import { ArrowUpRight, Globe2, Database, Brain, Palette, Cpu, Workflow } from "lucide-react"
 import { servicesList, type ServiceItem } from "@/lib/charvex-source"
+import { ScrollDrivenServiceVisual } from "./service-scroll-visuals"
 
 const iconMap = {
   web: Globe2,
@@ -29,176 +32,6 @@ const iconMap = {
   design: Palette,
   ai: Cpu,
   devops: Workflow,
-}
-
-function DistinctServiceVisual({ service }: { service: ServiceItem }) {
-  switch (service.visualKind) {
-    case "web":
-      return (
-        <div className="rounded-2xl border border-[#D8D8D2] bg-[#F6F5F1] p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E4E4DF]">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D8D8D2]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D8D8D2]" />
-            </div>
-            <span className="font-mono-tech text-[11px] text-[#717786]">SCALABLE WEB ARCHITECTURE</span>
-          </div>
-          <div className="grid grid-cols-12 gap-3">
-            <div className="col-span-7 bg-white border border-[#E4E4DF] rounded-xl p-4 space-y-3">
-              <div className="font-mono-tech text-[10px] text-[#2563EB]">FRONTEND // SSR &amp; EDGE</div>
-              <div className="h-3 w-4/5 rounded bg-[#111318]" />
-              <div className="h-2.5 w-full rounded bg-[#D8D8D2]" />
-              <div className="h-2.5 w-2/3 rounded bg-[#E4E4DF]" />
-            </div>
-            <div className="col-span-5 space-y-3">
-              <div className="bg-[#EEF3FB] border border-[#2563EB]/25 rounded-xl p-3">
-                <div className="font-mono-tech text-[10px] text-[#2563EB]">RESPONSIVE</div>
-                <div className="font-display font-bold text-sm text-[#111318] mt-1">All Breakpoints</div>
-              </div>
-              <div className="bg-white border border-[#E4E4DF] rounded-xl p-3">
-                <div className="font-mono-tech text-[10px] text-[#717786]">API</div>
-                <div className="font-display font-bold text-sm text-[#111318] mt-1">Clean Integration</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )
-
-    case "erp":
-      return (
-        <div className="rounded-2xl border border-[#D8D8D2] bg-[#F6F5F1] text-[#111318] p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-tech text-[11px] text-[#2563EB]">ENTERPRISE RESOURCE MATRIX</span>
-            <span className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full bg-white border border-[#E4E4DF] text-[#111318]">UNIFIED</span>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {["Admissions", "Academics", "Operations", "Scheduling", "Records", "Reporting"].map((m) => (
-              <div
-                key={m}
-                className="p-3.5 rounded-xl bg-white border border-[#E4E4DF]"
-              >
-                <div className="w-2 h-2 rounded-full mb-2 bg-[#2563EB]" />
-                <div className="font-display font-bold text-sm text-[#111318]">{m}</div>
-                <div className="font-mono-tech text-[10px] text-[#717786] mt-0.5">Synced Module</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )
-
-    case "ml":
-      return (
-        <div className="rounded-2xl border border-[#D8D8D2] bg-white p-6 sm:p-8 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="eyebrow-mono">Adaptive ML Pipeline</span>
-            <span className="font-mono-tech text-xs text-[#717786]">Learn → Predict → Automate</span>
-          </div>
-          {[
-            { num: "01", title: "Structured Data Ingestion & Feature Engineering", pct: "92%" },
-            { num: "02", title: "Model Training, Evaluation & Optimization", pct: "84%" },
-            { num: "03", title: "Automated Prediction Serving in Production", pct: "90%" },
-          ].map((row) => (
-            <div key={row.num} className="p-3.5 rounded-xl bg-[#F6F5F1] border border-[#E4E4DF]">
-              <div className="text-xs font-display font-semibold text-[#111318] mb-2">
-                <span className="font-mono-tech text-[#2563EB] mr-2">{row.num}</span>
-                {row.title}
-              </div>
-              <div className="h-1.5 w-full rounded-full bg-[#E4E4DF] overflow-hidden">
-                <div className="h-full rounded-full bg-[#2563EB]" style={{ width: row.pct }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      )
-
-    case "design":
-      return (
-        <div className="rounded-2xl border border-[#D8D8D2] bg-[#F6F5F1] p-6 sm:p-8 space-y-5">
-          <div className="eyebrow-mono">Brand &amp; Interface System</div>
-          <div className="grid grid-cols-5 gap-2">
-            {["#F6F5F1", "#FFFFFF", "#2563EB", "#0EA5E9", "#111318"].map((hex) => (
-              <div key={hex} className="space-y-1.5">
-                <div className="h-12 rounded-lg border border-[#D8D8D2]" style={{ background: hex }} />
-                <div className="font-mono-tech text-[10px] text-center text-[#717786]">{hex}</div>
-              </div>
-            ))}
-          </div>
-          <div className="p-4 rounded-xl bg-white border border-[#E4E4DF] flex items-center justify-between">
-            <div>
-              <div className="font-display font-bold text-2xl text-[#111318] leading-none">Aa Bb Cc</div>
-              <div className="font-mono-tech text-[11px] text-[#717786] mt-1">
-                Typography · Hierarchy · Identity
-              </div>
-            </div>
-            <span className="font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-[#EEF3FB] text-[#2563EB]">
-              Design System
-            </span>
-          </div>
-        </div>
-      )
-
-    case "ai":
-      return (
-        <div className="rounded-2xl border border-[#D8D8D2] bg-[#F6F5F1] text-[#111318] p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-tech text-[11px] text-[#2563EB]">AI &amp; DATA INTELLIGENCE</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          </div>
-          <div className="space-y-2.5">
-            <div className="p-3 rounded-xl bg-white border border-[#E4E4DF] text-xs text-[#111318]">
-              <span className="font-mono-tech text-[#2563EB]">INPUT //</span> Enterprise datasets &amp; analytics queries
-            </div>
-            <div className="p-3 rounded-xl bg-[#EEF3FB] border border-[#2563EB]/25 text-xs text-[#111318]">
-              <span className="font-mono-tech text-[#2563EB]">SYNTHESIS //</span> Actionable reporting &amp; intelligent workflows
-            </div>
-          </div>
-          <div className="flex items-end gap-2 h-16 px-2 pt-2">
-            {[42, 65, 52, 84, 70, 96, 80].map((v, i) => (
-              <div
-                key={i}
-                className="flex-1 rounded-t"
-                style={{
-                  height: `${v}%`,
-                  background: i === 5 ? "#1D4ED8" : i >= 3 ? "#2563EB" : "#D8DCE3",
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      )
-
-    case "devops":
-    default:
-      return (
-        <div className="rounded-2xl border border-[#D8D8D2] bg-white p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between">
-            <span className="eyebrow-mono">Automated Release Flow</span>
-            <span className="font-mono-tech text-[11px] text-[#717786]">CI / CD</span>
-          </div>
-          <div className="grid grid-cols-4 gap-2.5">
-            {["Commit", "Build", "Verify", "Deploy"].map((stage, i) => (
-              <div
-                key={stage}
-                className="p-3.5 rounded-xl border text-center"
-                style={{
-                  background: i === 3 ? "#111318" : "#F6F5F1",
-                  color: i === 3 ? "#FFFFFF" : "#111318",
-                  borderColor: i === 3 ? "#111318" : "#E4E4DF",
-                }}
-              >
-                <div className="font-mono-tech text-[10px] opacity-60 mb-1">0{i + 1}</div>
-                <div className="font-display font-bold text-xs">{stage}</div>
-              </div>
-            ))}
-          </div>
-          <div className="p-3 rounded-xl bg-[#F6F5F1] border border-[#E4E4DF] flex items-center justify-between text-xs">
-            <span className="text-[#525866]">Streamlined pipelines &amp; automated workflows</span>
-            <span className="font-mono-tech text-[#2563EB]">ACTIVE</span>
-          </div>
-        </div>
-      )
-  }
 }
 
 /* ==================================================================
@@ -321,6 +154,8 @@ interface ServiceCardProps {
   stackMode: boolean
   stackReveal: boolean
   isFront: boolean
+  stackProgressSource: MotionValue<number>
+  trackRef: React.RefObject<HTMLDivElement | null>
   registerRef: (el: HTMLLIElement | null) => void
   onFocusCard: (index: number) => void
 }
@@ -331,6 +166,8 @@ function ServiceCard({
   stackMode,
   stackReveal,
   isFront,
+  stackProgressSource,
+  trackRef,
   registerRef,
   onFocusCard,
 }: ServiceCardProps) {
@@ -343,6 +180,29 @@ function ServiceCard({
   const seen = useInView(cardRef, { once: true, margin: "0px 0px -12% 0px" })
   const show = reduced ? true : stackMode ? stackReveal : seen
   const state = show ? "show" : "hide"
+
+  // Scroll-driven visual progress (bidirectional, reversible on upward scroll)
+  const staticProgress = useMotionValue(1)
+  const { scrollYProgress: listProgress } = useScroll({
+    target: cardRef,
+    offset: ["start 0.92", "center 0.45"],
+  })
+  const { scrollYProgress: entryProgress } = useScroll({
+    target: trackRef,
+    offset: ["start 0.85", "start 0.12"],
+  })
+  const stackLocalProgress = useTransform(
+    stackProgressSource,
+    [index - 0.85, index - 0.05],
+    [0, 1]
+  )
+  const visualProgress = reduced
+    ? staticProgress
+    : stackMode
+      ? index === 0
+        ? entryProgress
+        : stackLocalProgress
+      : listProgress
 
   const words = service.title.split(" ")
 
@@ -381,7 +241,7 @@ function ServiceCard({
             </motion.div>
             <div>
               <motion.div variants={rise} className="eyebrow-mono">
-                Service {service.index}
+                Capability
               </motion.div>
               <motion.h2
                 variants={group(0.06)}
@@ -465,7 +325,7 @@ function ServiceCard({
           </div>
         </motion.div>
 
-        {/* Right column: the existing visual panel, unchanged, with drawing brackets */}
+        {/* Right column: scroll-driven service visual panel with drawing brackets */}
         <motion.div
           initial="hide"
           animate={state}
@@ -474,7 +334,7 @@ function ServiceCard({
         >
           <Bracket className="-right-2 -top-2" d="M2 2H20V20" />
           <Bracket className="-bottom-2 -left-2" d="M20 20H2V2" />
-          <DistinctServiceVisual service={service} />
+          <ScrollDrivenServiceVisual service={service} progress={visualProgress} />
         </motion.div>
       </article>
     </li>
@@ -527,7 +387,7 @@ function ServicesProgressStack({
                       on ? "text-[#111318]" : "text-[#717786]"
                     }`}
                   >
-                    {service.index} {service.title}
+                    {service.title}
                   </span>
                   <span
                     className={`h-[9px] w-[9px] rounded-full border-2 transition-colors duration-300 ${
@@ -705,6 +565,8 @@ export function ServicesShowcase() {
                   stackMode={stackMode}
                   stackReveal={revealed[i] && trackVisible}
                   isFront={front === i}
+                  stackProgressSource={position}
+                  trackRef={trackRef}
                   registerRef={(el) => {
                     cardRefs.current[i] = el
                   }}

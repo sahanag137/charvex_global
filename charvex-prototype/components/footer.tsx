@@ -40,7 +40,7 @@ export function Footer() {
                     Charvex Global
                   </div>
                   <div className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-sky-400 mt-1">
-                    LLP · {brandAssets.llpin}
+                    {brandAssets.llpin}
                   </div>
                 </div>
               </Link>
@@ -266,22 +266,21 @@ export function Footer() {
 
           {/* Bottom Legal Row */}
           <div className="pt-7 flex flex-wrap items-center justify-between gap-4 text-xs text-white/55">
-            <span>© 2026 Charvex Global LLP. All rights reserved.</span>
+            <span>© 2026 Charvex Global. All rights reserved.</span>
             <span>Built with excellence by Charvex Global Team</span>
           </div>
         </div>
 
-        {/* MSH-inspired Oversized Edge-Cropped Architectural Wordmark */}
+        {/* Oversized Full-Width Architectural Brand Watermark */}
         <div
           aria-hidden="true"
-          className="w-full overflow-hidden select-none pointer-events-none pt-2"
+          className="w-full overflow-hidden select-none pointer-events-none px-3 sm:px-6 pt-2 pb-3 sm:pb-4"
         >
           <div
-            className="font-display font-bold uppercase tracking-[-0.05em] text-center whitespace-nowrap leading-[0.78]"
+            className="font-display font-bold uppercase tracking-[-0.04em] text-center whitespace-nowrap leading-[0.95]"
             style={{
-              fontSize: "clamp(3.75rem, 13.5vw, 13rem)",
+              fontSize: "clamp(1.85rem, 9.6vw, 10.25rem)",
               color: "rgba(255, 255, 255, 0.04)",
-              marginBottom: "-0.14em",
             }}
           >
             CHARVEX GLOBAL
@@ -308,7 +307,7 @@ export function Footer() {
             >
               <div className="flex items-start justify-between gap-4 border-b border-[#E4E4DF] pb-4">
                 <div>
-                  <div className="eyebrow-mono mb-1">Charvex Global LLP</div>
+                  <div className="eyebrow-mono mb-1">Charvex Global</div>
                   <h3 className="font-display font-bold text-2xl text-[#111318]">
                     {legalPolicies[activeLegal].title}
                   </h3>

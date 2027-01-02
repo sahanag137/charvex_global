@@ -77,7 +77,7 @@ export function CareersHero({ fullTimeCount, internshipCount }: CareersHeroProps
           >
             <span className="w-2 h-2 rounded-full bg-[#2563EB]" aria-hidden="true" />
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#111318]">
-              Careers &amp; Talent · {brandAssets.legalName}
+              Careers &amp; Talent · Charvex Global
             </span>
           </motion.div>
 

@@ -89,7 +89,7 @@ export function CareersJobBoard({ positions, departments }: CareersJobBoardProps
         {/* Heading & External Internship Portal shortcut */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E4E4DF] pb-8">
           <div className="space-y-2.5">
-            <div className="eyebrow-mono">02 / Open Opportunities</div>
+            <div className="eyebrow-mono">Open Opportunities</div>
             <h2
               id="open-positions-heading"
               className="font-display font-bold text-3xl sm:text-5xl text-[#111318] tracking-[-0.03em]"
@@ -97,7 +97,7 @@ export function CareersJobBoard({ positions, departments }: CareersJobBoardProps
               Find your next role.
             </h2>
             <p className="text-sm sm:text-base text-[#525866] max-w-2xl">
-              Explore full-time openings and structured internship tracks at Charvex Global LLP. Select any position to review full details and submit your application.
+              Explore full-time openings and structured internship tracks at Charvex Global. Select any position to review full details and submit your application.
             </p>
           </div>
 

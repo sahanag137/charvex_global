@@ -131,10 +131,9 @@ function DirectionCard({ content, tag, Icon, Watermark, tone, delay }: Direction
             className={`group/row flex items-start gap-4 rounded-xl px-2 py-3.5 transition-[background-color,transform] duration-200 ease-out hover:translate-x-1 ${t.rowHover}`}
           >
             <span
-              className={`mt-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded-full border px-1.5 font-mono-tech text-[0.68rem] font-medium transition-transform duration-200 group-hover/row:scale-105 ${t.index}`}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
+              aria-hidden="true"
+              className={`mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB] transition-transform duration-200 group-hover/row:scale-125`}
+            />
             <span className={`text-sm sm:text-[0.95rem] font-medium leading-snug ${t.point}`}>{point}</span>
           </motion.li>
         ))}
@@ -146,8 +145,8 @@ function DirectionCard({ content, tag, Icon, Watermark, tone, delay }: Direction
 export function VisionMission({ vision, mission }: VisionMissionProps) {
   return (
     <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
-      <DirectionCard content={vision} tag="01 / Vision" Icon={Eye} Watermark={Eye} tone="light" delay={0} />
-      <DirectionCard content={mission} tag="02 / Mission" Icon={Target} Watermark={Target} tone="light" delay={0.1} />
+      <DirectionCard content={vision} tag="Vision" Icon={Eye} Watermark={Eye} tone="light" delay={0} />
+      <DirectionCard content={mission} tag="Mission" Icon={Target} Watermark={Target} tone="light" delay={0.1} />
     </div>
   )
 }

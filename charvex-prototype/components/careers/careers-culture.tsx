@@ -26,7 +26,7 @@ export function CareersCulture() {
       <div className="frame-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Sticky editorial intro on desktop, normal flow on mobile */}
         <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
-          <div className="eyebrow-mono">01 / Our Culture</div>
+          <div className="eyebrow-mono">Our Culture</div>
           <h2
             id="culture-heading"
             className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.6rem] text-[#111318] tracking-[-0.03em] leading-[1.08]"
@@ -85,9 +85,6 @@ export function CareersCulture() {
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="space-y-2.5">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono-tech text-xs text-[#2563EB] font-medium">
-                          {pillar.index} //
-                        </span>
                         <h3 className="font-display font-bold text-xl sm:text-2xl text-[#111318]">
                           {pillar.title}
                         </h3>
