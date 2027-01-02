@@ -78,20 +78,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
       {/* Role Header */}
       <section className="w-full pt-32 sm:pt-36 pb-14 sm:pb-20 bg-[#F6F5F1] grid-blueprint border-b border-[#E4E4DF]">
         <div className="frame-full space-y-6">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[#525866]"
-          >
-            <Link href="/" className="hover:text-[#111318] transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/careers" className="hover:text-[#111318] transition-colors">
-              Careers
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#2563EB] font-medium">{job.title}</span>
-          </nav>
+
 
           <Reveal className="max-w-4xl space-y-5">
             <dl className="grid grid-cols-1 sm:grid-cols-2 max-w-2xl gap-x-8 gap-y-2.5 pt-2 pb-1 text-sm border-y border-[#E4E4DF] py-4">
@@ -135,7 +122,7 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link href="/careers#open-positions" className="cta-pill-outline">
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 transition group-hover:translate-x-1" />
                 All Open Positions
               </Link>
             </div>
